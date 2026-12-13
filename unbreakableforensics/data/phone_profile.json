@@ -1,0 +1,318 @@
+{
+  "format": "unbreakableforensics-phone-profile/1",
+  "name": "default",
+  "description": "What phone-capture collects from a rooted Android phone's /data partition, and how phone-process reads each file. Edit a copy of this file (or pass another with --profile) to collect more without changing the program.",
+  "credit": "The app list, paths and tables for Chrome, Google Maps, Discord, WhatsApp, Bluetooth, Wi-Fi, Telegram, Snapchat and device information are adapted from Kai's reiko_acquisition (https://github.com/Kaito-Yuzus/reiko_acquisition, src/main.py). The Android SMS, call log, contacts and keyboard entries were added for Unbreakable Forensics.",
+  "artefacts": [
+    {
+      "id": "sms",
+      "app": "Android messages (telephony provider)",
+      "category": "SMS and MMS",
+      "kind": "sqlite",
+      "paths": [
+        "/data/data/com.android.providers.telephony/databases/mmssms.db",
+        "/data/user_de/0/com.android.providers.telephony/databases/mmssms.db"
+      ],
+      "tables": [
+        {
+          "table": "sms",
+          "columns": ["_id", "thread_id", "address", "date", "date_sent", "type", "read", "body"],
+          "times": {"date": "unix_ms", "date_sent": "unix_ms"},
+          "summary": ["address", "body"],
+          "match": {"body": "text", "address": "phone"},
+          "labels": {"type": {"1": "received (inbox)", "2": "sent", "3": "draft", "4": "outbox", "5": "failed", "6": "queued"}}
+        }
+      ]
+    },
+    {
+      "id": "call-log",
+      "app": "Android call log",
+      "category": "Calls",
+      "kind": "sqlite",
+      "paths": [
+        "/data/data/com.android.providers.contacts/databases/calllog.db",
+        "/data/user_de/0/com.android.providers.contacts/databases/calllog.db"
+      ],
+      "tables": [
+        {
+          "table": "calls",
+          "columns": ["_id", "number", "date", "duration", "type", "name"],
+          "times": {"date": "unix_ms"},
+          "summary": ["number", "name", "duration"],
+          "match": {"number": "phone"},
+          "labels": {"type": {"1": "incoming", "2": "outgoing", "3": "missed", "4": "voicemail", "5": "rejected", "6": "blocked"}}
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "app": "Android contacts",
+      "category": "Contacts",
+      "kind": "sqlite",
+      "paths": ["/data/data/com.android.providers.contacts/databases/contacts2.db"],
+      "tables": [
+        {
+          "name": "contact details",
+          "query": "SELECT data._id AS _id, data.raw_contact_id AS raw_contact_id, mimetypes.mimetype AS mimetype, data.data1 AS value FROM data JOIN mimetypes ON data.mimetype_id = mimetypes._id",
+          "summary": ["mimetype", "value"],
+          "match": {"value": "text"}
+        }
+      ]
+    },
+    {
+      "id": "user-dictionary",
+      "app": "Android user dictionary (words keyboards have learned)",
+      "category": "Keyboard",
+      "kind": "sqlite",
+      "paths": ["/data/data/com.android.providers.userdictionary/databases/user_dict.db"],
+      "tables": [
+        {"table": "words", "columns": ["_id", "word", "frequency", "locale", "shortcut"], "summary": ["word", "shortcut"], "match": {"word": "word"}}
+      ]
+    },
+    {
+      "id": "gboard",
+      "app": "Gboard",
+      "category": "Keyboard",
+      "kind": "folder",
+      "paths": ["/data/data/com.google.android.inputmethod.latin/databases", "/data/data/com.google.android.inputmethod.latin/shared_prefs"],
+      "note": "Collected and hashed only; the layouts of Gboard's own databases are not decoded yet."
+    },
+    {
+      "id": "samsung-keyboard",
+      "app": "Samsung Keyboard (Honeyboard)",
+      "category": "Keyboard",
+      "kind": "folder",
+      "paths": ["/data/data/com.samsung.android.honeyboard/databases", "/data/data/com.samsung.android.honeyboard/shared_prefs"],
+      "note": "Collected and hashed only; not decoded yet."
+    },
+    {
+      "id": "samsung-clipboard",
+      "app": "Samsung clipboard",
+      "category": "Clipboard",
+      "kind": "folder",
+      "paths": ["/data/semclipboard"],
+      "note": "Collected and hashed only; not decoded yet."
+    },
+    {
+      "id": "chrome",
+      "app": "Chrome",
+      "category": "Web browsing",
+      "kind": "sqlite",
+      "paths": [
+        "/data/data/com.android.chrome/app_chrome/Default/History",
+        "/data/data/com.android.chrome/app_chrome/Default/Web Data",
+        "/data/data/com.android.chrome/app_chrome/Default/Top Sites",
+        "/data/data/com.android.chrome/app_chrome/Default/Cookies"
+      ],
+      "tables": [
+        {"file": "History", "table": "urls", "columns": ["id", "url", "title", "visit_count", "last_visit_time"], "times": {"last_visit_time": "webkit_us"}, "summary": ["title", "url"], "match": {"url": "url"}},
+        {"file": "History", "table": "visits", "columns": ["id", "url", "visit_time", "transition"], "times": {"visit_time": "webkit_us"}, "summary": ["url"]},
+        {"file": "History", "table": "keyword_search_terms", "columns": ["keyword_id", "url_id", "term"], "summary": ["term"], "match": {"term": "search"}},
+        {"file": "Web Data", "table": "autofill", "columns": ["name", "value", "date_created", "date_last_used", "count"], "times": {"date_created": "unix_s", "date_last_used": "unix_s"}, "summary": ["name", "value"], "match": {"value": "text"}},
+        {"file": "Web Data", "table": "keywords", "columns": ["id", "short_name", "keyword", "url"], "summary": ["short_name", "keyword"]},
+        {"file": "Web Data", "table": "credit_cards", "columns": ["guid", "name_on_card", "expiration_month", "expiration_year", "date_modified"], "times": {"date_modified": "unix_s"}, "summary": ["name_on_card"], "sensitive": ["name_on_card"]},
+        {"file": "Web Data", "table": "contact_info", "summary": ["guid"]},
+        {"file": "Top Sites", "table": "top_sites", "columns": ["url", "url_rank", "title"], "summary": ["title", "url"], "match": {"url": "url"}},
+        {"file": "Cookies", "table": "cookies", "columns": ["host_key", "name", "creation_utc", "last_access_utc", "expires_utc"], "times": {"creation_utc": "webkit_us", "last_access_utc": "webkit_us", "expires_utc": "webkit_us"}, "summary": ["host_key", "name"]}
+      ]
+    },
+    {
+      "id": "google-maps",
+      "app": "Google Maps",
+      "category": "Locations",
+      "kind": "sqlite",
+      "paths": [
+        "/data/data/com.google.android.apps.maps/databases/gnp_fcm_database",
+        "/data/data/com.google.android.apps.maps/databases/gmm_storage.db"
+      ],
+      "tables": [
+        {"file": "gnp_fcm_database", "table": "gnp_accounts", "summary": ["account_name"]},
+        {"file": "gmm_storage.db", "table": "gmm_storage_table"}
+      ]
+    },
+    {
+      "id": "google-maps-images",
+      "app": "Google Maps",
+      "category": "Locations",
+      "kind": "folder",
+      "paths": ["/data/data/com.google.android.apps.maps/cache/image_manager_disk_cache"],
+      "note": "Map tile and place images; collected and hashed only."
+    },
+    {
+      "id": "discord-prefs",
+      "app": "Discord",
+      "category": "Messaging",
+      "kind": "xml",
+      "paths": [
+        "/data/data/com.discord/shared_prefs/CacheStore.xml",
+        "/data/data/com.discord/shared_prefs/ClientInfoCache.xml",
+        "/data/data/com.discord/shared_prefs/FastCacheStore.xml"
+      ],
+      "xml": {"summary": ["name", "value"]}
+    },
+    {
+      "id": "discord-cookies",
+      "app": "Discord",
+      "category": "Messaging",
+      "kind": "sqlite",
+      "paths": ["/data/data/com.discord/app_webview/Default/Cookies"],
+      "tables": [
+        {"table": "cookies", "columns": ["host_key", "name", "creation_utc", "last_access_utc"], "times": {"creation_utc": "webkit_us", "last_access_utc": "webkit_us"}, "summary": ["host_key", "name"]}
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "app": "WhatsApp",
+      "category": "Messaging",
+      "kind": "sqlite",
+      "paths": [
+        "/data/data/com.whatsapp/databases/msgstore.db",
+        "/data/data/com.whatsapp/databases/wa.db"
+      ],
+      "tables": [
+        {"file": "msgstore.db", "table": "message", "columns": ["_id", "chat_row_id", "from_me", "key_id", "timestamp", "text_data"], "times": {"timestamp": "unix_ms"}, "summary": ["text_data"], "match": {"text_data": "text"}, "labels": {"from_me": {"0": "received", "1": "sent"}}},
+        {"file": "msgstore.db", "table": "jid", "columns": ["_id", "user", "server", "raw_string"], "summary": ["raw_string"], "match": {"user": "phone"}},
+        {"file": "wa.db", "table": "wa_contacts", "columns": ["_id", "jid", "display_name", "number"], "summary": ["display_name", "number"], "match": {"number": "phone"}}
+      ]
+    },
+    {
+      "id": "whatsapp-backups",
+      "app": "WhatsApp",
+      "category": "Messaging",
+      "kind": "file",
+      "paths": [
+        "/data/media/0/Android/media/com.whatsapp/WhatsApp/Databases/msgstore*.crypt14",
+        "/data/media/0/Android/media/com.whatsapp/WhatsApp/Databases/msgstore*.crypt15",
+        "/data/data/com.whatsapp/files/key"
+      ],
+      "sensitive": true,
+      "note": "Encrypted backups and the key that opens them. Collected and hashed only; this tool does not decrypt them. On a rooted phone the open message store above is already readable."
+    },
+    {
+      "id": "bluetooth",
+      "app": "Bluetooth",
+      "category": "Connections",
+      "kind": "ini",
+      "paths": [
+        "/data/misc/bluedroid/bt_config.conf",
+        "/data/misc/bluedroid/bt_config.bak",
+        "/data/misc/bluedroid/interop_database_dynamic.conf"
+      ],
+      "ini": {"summary": ["section", "Name"]}
+    },
+    {
+      "id": "wifi",
+      "app": "Wi-Fi",
+      "category": "Connections",
+      "kind": "xml",
+      "paths": [
+        "/data/misc/apexdata/com.android.wifi/WifiConfigStore.xml",
+        "/data/misc/apexdata/com.android.wifi/WifiConfigStoreSoftAp.xml",
+        "/data/misc_ce/0/apexdata/com.android.wifi/WifiConfigStore.xml",
+        "/data/misc_ce/0/apexdata/com.android.wifi/WifiConfigStoreNetworkSuggestions.xml",
+        "/data/misc_de/0/apexdata/com.android.wifi/WifiConfigStore.xml",
+        "/data/misc_de/0/apexdata/com.android.wifi/WifiConfigStoreSoftAp.xml",
+        "/data/misc/wifi/WifiConfigStore.xml"
+      ],
+      "xml": {"record": "WifiConfiguration", "summary": ["SSID", "ConfigKey"], "match": {"SSID": "wifi"}, "sensitive": ["PreSharedKey", "WEPKeys"]}
+    },
+    {
+      "id": "network-policy",
+      "app": "Android network policy",
+      "category": "Connections",
+      "kind": "xml",
+      "paths": ["/data/system/netpolicy.xml"],
+      "xml": {"summary": ["name", "value"]}
+    },
+    {
+      "id": "telegram",
+      "app": "Telegram",
+      "category": "Messaging",
+      "kind": "sqlite",
+      "paths": [
+        "/data/data/org.telegram.messenger/files/cache4.db",
+        "/data/data/org.telegram.messenger/files/file_to_path.db"
+      ],
+      "tables": [
+        {"file": "cache4.db", "table": "users", "columns": ["uid", "name", "status"], "summary": ["name"]},
+        {"file": "cache4.db", "table": "dialogs", "columns": ["did", "date", "unread_count"], "times": {"date": "unix_s"}},
+        {"file": "cache4.db", "table": "messages_v2", "columns": ["mid", "uid", "date", "out"], "times": {"date": "unix_s"}, "labels": {"out": {"0": "received", "1": "sent"}}, "note": "The message text is in a binary column that this tool does not decode yet."}
+      ]
+    },
+    {
+      "id": "telegram-prefs",
+      "app": "Telegram",
+      "category": "Messaging",
+      "kind": "xml",
+      "paths": ["/data/data/org.telegram.messenger/shared_prefs/userconfing.xml"],
+      "xml": {"summary": ["name", "value"]}
+    },
+    {
+      "id": "snapchat",
+      "app": "Snapchat",
+      "category": "Messaging",
+      "kind": "sqlite",
+      "paths": [
+        "/data/data/com.snapchat.android/databases/arroyo.db",
+        "/data/data/com.snapchat.android/databases/main.db"
+      ],
+      "tables": [
+        {"file": "arroyo.db", "table": "conversation"},
+        {"file": "arroyo.db", "table": "local_message_content"},
+        {"file": "main.db", "table": "contact"},
+        {"file": "main.db", "table": "story"},
+        {"file": "main.db", "table": "friend"}
+      ]
+    },
+    {
+      "id": "snapchat-prefs",
+      "app": "Snapchat",
+      "category": "Messaging",
+      "kind": "xml",
+      "paths": ["/data/data/com.snapchat.android/shared_prefs/LoginSignupStore.xml"],
+      "xml": {"summary": ["name", "value"]}
+    },
+    {
+      "id": "device-settings",
+      "app": "Android settings",
+      "category": "Device",
+      "kind": "xml",
+      "paths": ["/data/system/users/0/settings_secure.xml", "/data/system/users/0/settings_system.xml", "/data/system/users/0/settings_global.xml"],
+      "xml": {"record": "setting", "summary": ["name", "value"]}
+    },
+    {
+      "id": "device-telephony",
+      "app": "Android telephony",
+      "category": "Device",
+      "kind": "sqlite",
+      "paths": ["/data/user_de/0/com.android.providers.telephony/databases/telephony.db"],
+      "tables": [
+        {"table": "carriers", "columns": ["_id", "name", "numeric", "apn"], "summary": ["name", "apn"]},
+        {"table": "siminfo", "columns": ["_id", "display_name", "carrier_name", "number"], "summary": ["display_name", "carrier_name"], "match": {"number": "phone"}, "sensitive": ["number"]}
+      ]
+    },
+    {
+      "id": "device-boot",
+      "app": "Android boot records",
+      "category": "Device",
+      "kind": "file",
+      "paths": ["/data/misc/bootstat/factory_reset", "/data/misc/bootstat/last_boot_time_utc", "/data/system/usagestats/0/version", "/data/drm/pvt/ahrh"],
+      "note": "Collected and hashed; the file's modification time is the record (for example of the last factory reset)."
+    },
+    {
+      "id": "device-battery",
+      "app": "Android battery records",
+      "category": "Device",
+      "kind": "sqlite",
+      "paths": [
+        "/data/data/com.google.android.apps.turbo/databases/turbo.db",
+        "/data/data/com.google.android.apps.turbo/databases/appusage.db",
+        "/data/data/com.google.android.settings.intelligence/databases/battery-usage-db-v4"
+      ],
+      "tables": [
+        {"file": "turbo.db", "table": "battery_event"},
+        {"file": "turbo.db", "table": "charging_places"}
+      ]
+    }
+  ]
+}

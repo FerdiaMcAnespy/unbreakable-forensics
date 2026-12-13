@@ -1,0 +1,79 @@
+<svg role="img" aria-label="The memory of a rooted phone or an emulator is copied to a PC with LEMON or LiME. The tool checks the kernel against itself and against a clean copy, and reads the apps in memory. Anything that does not match becomes a warning in the report and the viewer, and the examiner takes it apart." width="1000" height="440" viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg">
+      <style>text{font-family:"Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;fill:#F3EFE7}.t{font-family:"Bahnschrift", "DIN Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", Arial, sans-serif;font-stretch:condensed;font-weight:700;font-size:18px}.s{fill:#CFC9BE;font-size:13px}.n{font-weight:700;font-size:14px;fill:#FFFFFF}</style><rect x="0" y="0" width="1000" height="440" fill="#050505"/><defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#F3EFE7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs>
+      <!-- 1 phone -->
+      <rect x="40" y="90" width="110" height="190" rx="18" style="fill: #121211; stroke: #F3EFE7" stroke-width="2"/>
+      <rect x="58" y="115" width="74" height="130" rx="6" style="fill: #1C1B19; stroke: #4A453E"/>
+      <circle cx="95" cy="262" r="7" style="fill: #5A5650"/>
+      <rect x="66" y="128" width="58" height="10" rx="3" style="fill: #56B4E9"/>
+      <rect x="66" y="145" width="58" height="10" rx="3" style="fill: #56B4E9" opacity=".6"/>
+      <rect x="66" y="162" width="58" height="10" rx="3" style="fill: #E0162B"/>
+      <rect x="66" y="179" width="58" height="10" rx="3" style="fill: #56B4E9" opacity=".6"/>
+      <text class="t" x="95" y="310" text-anchor="middle">The phone (rooted)</text>
+      <text class="s" x="95" y="330" text-anchor="middle">or an emulator</text>
+      <circle cx="40" cy="80" r="15" style="fill: #E0162B"/><text class="n" x="40" y="85" text-anchor="middle">1</text>
+
+      <line x1="160" y1="185" x2="225" y2="185" style="stroke: #F3EFE7" stroke-width="1.5" marker-end="url(#ah)"/>
+      <text class="s" x="192" y="172" text-anchor="middle">copy</text>
+
+      <!-- 2 RAM dump -->
+      <rect x="235" y="130" width="130" height="110" rx="10" style="fill: #121211; stroke: #56B4E9" stroke-width="2"/>
+      <g style="fill: #56B4E9">
+        <rect x="250" y="148" width="100" height="8" rx="2" opacity=".85"/><rect x="250" y="163" width="100" height="8" rx="2" opacity=".55"/>
+        <rect x="250" y="178" width="100" height="8" rx="2" opacity=".85"/><rect x="250" y="193" width="100" height="8" rx="2" opacity=".55"/>
+        <rect x="250" y="208" width="100" height="8" rx="2" opacity=".85"/>
+      </g>
+      <text class="t" x="300" y="268" text-anchor="middle">Memory copy</text>
+      <text class="s" x="300" y="288" text-anchor="middle">LEMON or LiME, on your PC</text>
+      <circle cx="235" cy="120" r="15" style="fill: #E0162B"/><text class="n" x="235" y="125" text-anchor="middle">2</text>
+
+      <line x1="375" y1="185" x2="440" y2="185" style="stroke: #F3EFE7" stroke-width="1.5" marker-end="url(#ah)"/>
+
+      <!-- 3 the tool comparing -->
+      <rect x="450" y="95" width="200" height="180" rx="14" style="fill: #121211; stroke: #4A453E" stroke-width="2"/>
+      <text class="t" x="550" y="125" text-anchor="middle">The tool</text>
+      <text class="s" x="550" y="395" text-anchor="middle">It also reads the apps in memory:</text>
+      <text class="s" x="550" y="413" text-anchor="middle">compressed pages, Java objects, messages</text>
+      <rect x="470" y="140" width="72" height="100" rx="6" style="fill: #1C1B19; stroke: #56B4E9" stroke-width="2"/>
+      <text class="s" x="506" y="258" text-anchor="middle">in memory</text>
+      <rect x="558" y="140" width="72" height="100" rx="6" style="fill: #1C1B19; stroke: #3DC9A0" stroke-width="2"/>
+      <text class="s" x="594" y="258" text-anchor="middle">clean copy</text>
+      <g>
+        <rect x="478" y="152" width="56" height="7" rx="2" style="fill: #56B4E9"/><rect x="566" y="152" width="56" height="7" rx="2" style="fill: #3DC9A0"/>
+        <rect x="478" y="168" width="56" height="7" rx="2" style="fill: #56B4E9"/><rect x="566" y="168" width="56" height="7" rx="2" style="fill: #3DC9A0"/>
+        <rect x="478" y="184" width="56" height="7" rx="2" style="fill: #E0162B"/><rect x="566" y="184" width="56" height="7" rx="2" style="fill: #3DC9A0"/>
+        <rect x="478" y="200" width="56" height="7" rx="2" style="fill: #56B4E9"/><rect x="566" y="200" width="56" height="7" rx="2" style="fill: #3DC9A0"/>
+        <rect x="478" y="216" width="56" height="7" rx="2" style="fill: #56B4E9"/><rect x="566" y="216" width="56" height="7" rx="2" style="fill: #3DC9A0"/>
+      </g>
+      <text x="550" y="191" text-anchor="middle" style="fill: #FF5A4D; font: 700 15px 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">&#x2260;</text>
+      <circle cx="450" cy="85" r="15" style="fill: #E0162B"/><text class="n" x="450" y="90" text-anchor="middle">3</text>
+
+      <!-- Google clean kernel feeding in -->
+      <rect x="476" y="330" width="148" height="44" rx="8" style="fill: #121211; stroke: #3DC9A0" stroke-width="2"/>
+      <text x="550" y="357" text-anchor="middle" style="font: 600 13px 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; fill: #F3EFE7">Google's clean kernel</text>
+      <line x1="550" y1="328" x2="550" y2="282" style="stroke: #3DC9A0" stroke-width="2" marker-end="url(#ah)"/>
+
+      <line x1="660" y1="185" x2="725" y2="185" style="stroke: #F3EFE7" stroke-width="1.5" marker-end="url(#ah)"/>
+
+      <!-- 4 report with warning -->
+      <rect x="735" y="110" width="120" height="150" rx="10" style="fill: #121211; stroke: #4A453E" stroke-width="2"/>
+      <rect x="750" y="128" width="90" height="8" rx="2" style="fill: #5A5650"/>
+      <rect x="750" y="144" width="70" height="8" rx="2" style="fill: #5A5650"/>
+      <rect x="750" y="166" width="90" height="34" rx="5" style="fill: #E0162B" opacity=".22"/>
+      <text x="795" y="188" text-anchor="middle" style="fill: #FF5A4D; font: 700 13px 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif">warning</text>
+      <rect x="750" y="212" width="90" height="8" rx="2" style="fill: #5A5650"/>
+      <rect x="750" y="228" width="60" height="8" rx="2" style="fill: #5A5650"/>
+      <text class="t" x="795" y="288" text-anchor="middle">Report and viewer</text>
+      <text class="s" x="795" y="308" text-anchor="middle">exactly where, and why</text>
+      <circle cx="735" cy="100" r="15" style="fill: #E0162B"/><text class="n" x="735" y="105" text-anchor="middle">4</text>
+
+      <line x1="860" y1="185" x2="905" y2="185" style="stroke: #F3EFE7" stroke-width="1.5" marker-end="url(#ah)"/>
+
+      <!-- 5 examiner with magnifier -->
+      <circle cx="945" cy="170" r="24" style="fill: none; stroke: #F3EFE7" stroke-width="3"/>
+      <line x1="962" y1="188" x2="985" y2="212" style="stroke: #F3EFE7" stroke-width="5" stroke-linecap="round"/>
+      <text class="t" x="945" y="245" text-anchor="middle">You</text>
+      <text class="s" x="945" y="265" text-anchor="middle">take it apart</text>
+      <circle cx="915" cy="135" r="15" style="fill: #E0162B"/><text class="n" x="915" y="140" text-anchor="middle">5</text>
+    </svg>

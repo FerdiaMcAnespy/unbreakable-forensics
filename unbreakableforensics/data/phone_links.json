@@ -1,0 +1,141 @@
+{
+  "format": "unbreakableforensics-links/1",
+  "description": "How the combined report matches values from the phone's storage with the RAM run's findings. Each kind names the RAM finders and CSV fields whose values are compared with storage values of the same kind. Edit a copy (or pass another with --links) to change the matching without changing the program.",
+  "partial_min_length": 12,
+  "kinds": {
+    "text": {
+      "label": "message or typed text",
+      "normalise": "text",
+      "partial": true,
+      "ram": [
+        {
+          "finder": "sms",
+          "fields": [
+            "text"
+          ]
+        },
+        {
+          "finder": "appdb",
+          "fields": [
+            "body",
+            "value"
+          ]
+        },
+        {
+          "finder": "keyboard",
+          "fields": [
+            "value"
+          ]
+        },
+        {
+          "finder": "messaging",
+          "fields": [
+            "value"
+          ]
+        },
+        {
+          "finder": "app-memory",
+          "fields": [
+            "text"
+          ]
+        }
+      ]
+    },
+    "word": {
+      "label": "learned keyboard word",
+      "normalise": "text",
+      "partial": false,
+      "ram": [
+        {
+          "finder": "keyboard",
+          "fields": [
+            "value"
+          ]
+        }
+      ]
+    },
+    "phone": {
+      "label": "phone number",
+      "normalise": "phone",
+      "partial": false,
+      "ram": [
+        {
+          "finder": "sms",
+          "fields": [
+            "sender"
+          ]
+        },
+        {
+          "finder": "appdb",
+          "fields": [
+            "party"
+          ]
+        }
+      ]
+    },
+    "search": {
+      "label": "search term",
+      "normalise": "text",
+      "partial": false,
+      "ram": [
+        {
+          "finder": "search",
+          "fields": [
+            "value"
+          ]
+        },
+        {
+          "finder": "keyboard",
+          "fields": [
+            "value"
+          ]
+        }
+      ]
+    },
+    "url": {
+      "label": "web address",
+      "normalise": "url",
+      "partial": false,
+      "ram": [
+        {
+          "finder": "search",
+          "fields": [
+            "value"
+          ]
+        },
+        {
+          "finder": "hits",
+          "fields": [
+            "value"
+          ]
+        }
+      ]
+    },
+    "wifi": {
+      "label": "Wi-Fi network name",
+      "normalise": "ssid",
+      "partial": false,
+      "ram": [
+        {
+          "finder": "wifi",
+          "fields": [
+            "ssid"
+          ]
+        }
+      ]
+    },
+    "email": {
+      "label": "email address",
+      "normalise": "casefold",
+      "partial": false,
+      "ram": [
+        {
+          "finder": "email",
+          "fields": [
+            "value"
+          ]
+        }
+      ]
+    }
+  }
+}

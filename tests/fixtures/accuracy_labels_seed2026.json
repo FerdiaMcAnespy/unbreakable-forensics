@@ -1,0 +1,1626 @@
+{
+ "sms": {
+  "image_sha256": "9b679c1863ef05f5b043ee75cef07eb7787ba28889807ef5d09aaaddf188b9c5",
+  "artefacts": [
+   {
+    "id": "sms-01",
+    "role": "planted",
+    "layout": "pdu octets",
+    "encoding": "binary",
+    "address": 2147516764,
+    "start": 2147516764,
+    "length": 52,
+    "invalid": "",
+    "value_sha256": "0102633b9b32bb288f46157dfba5a3f359e54dec1ee192f2ace904943e066d5d"
+   },
+   {
+    "id": "sms-02",
+    "role": "planted",
+    "layout": "pdu as hexadecimal text",
+    "encoding": "ascii",
+    "address": 2147525363,
+    "start": 2147525363,
+    "length": 104,
+    "invalid": "",
+    "value_sha256": "4f72e46dfcf32569a43b594c6bc90999d4e0275d7c3af37322d28e68a9b2479b"
+   },
+   {
+    "id": "sms-03",
+    "role": "planted",
+    "layout": "pdu as hexadecimal text",
+    "encoding": "utf-16le",
+    "address": 2147535389,
+    "start": 2147535389,
+    "length": 208,
+    "invalid": "",
+    "value_sha256": "4f72e46dfcf32569a43b594c6bc90999d4e0275d7c3af37322d28e68a9b2479b"
+   },
+   {
+    "id": "sms-04",
+    "role": "split",
+    "layout": "pdu octets",
+    "encoding": "binary",
+    "address": 2147545062,
+    "start": 2147545062,
+    "length": 52,
+    "invalid": "",
+    "value_sha256": "291aeebf41bd2b6f2e47c15687a1e979d4fb9af1b9ec303da42d1048705c52f1"
+   },
+   {
+    "id": "sms-05",
+    "role": "near-miss",
+    "layout": "pdu octets",
+    "encoding": "binary",
+    "address": 2147550559,
+    "start": 2147550559,
+    "length": 52,
+    "invalid": "month 13 in the time stamp",
+    "value_sha256": null
+   },
+   {
+    "id": "sms-06",
+    "role": "near-miss",
+    "layout": "pdu as hexadecimal text",
+    "encoding": "ascii",
+    "address": 2147557858,
+    "start": 2147557858,
+    "length": 336,
+    "invalid": "user data length of 161 septets",
+    "value_sha256": null
+   },
+   {
+    "id": "sms-07",
+    "role": "near-miss",
+    "layout": "pdu octets",
+    "encoding": "binary",
+    "address": 2147567469,
+    "start": 2147567469,
+    "length": 52,
+    "invalid": "message type 01, which is not SMS-DELIVER",
+    "value_sha256": null
+   },
+   {
+    "id": "sms-08",
+    "role": "near-miss",
+    "layout": "pdu octets",
+    "encoding": "binary",
+    "address": 2147610584,
+    "start": 2147610584,
+    "length": 40,
+    "invalid": "cut inside the user data at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "9a012d50ebeeb39350d280041a2ec3a5bb19919446e3452c79b1804ea0a16f36",
+   "94fad6507dfd52288b6e9c716f3bb500d5149e53ef6b39f2452d701111d0d7c9"
+  ]
+ },
+ "wifi": {
+  "image_sha256": "923607e1f48ba50b85159e6b5a3832a98663f34663cdf642fd22079679d56a24",
+  "artefacts": [
+   {
+    "id": "wifi-01",
+    "role": "planted",
+    "layout": "WifiInfo text",
+    "encoding": "ascii",
+    "address": 2147519027,
+    "start": 2147519027,
+    "length": 379,
+    "invalid": "",
+    "value_sha256": "82e5e31bcb393263b48d79a3de8d953b71797a67f273542144947fd890ec6e66"
+   },
+   {
+    "id": "wifi-02",
+    "role": "planted",
+    "layout": "WifiInfo text",
+    "encoding": "utf-16le",
+    "address": 2147525962,
+    "start": 2147525962,
+    "length": 758,
+    "invalid": "",
+    "value_sha256": "82e5e31bcb393263b48d79a3de8d953b71797a67f273542144947fd890ec6e66"
+   },
+   {
+    "id": "wifi-03",
+    "role": "planted",
+    "layout": "beacon body",
+    "encoding": "binary",
+    "address": 2147533258,
+    "start": 2147533246,
+    "length": 48,
+    "invalid": "",
+    "value_sha256": "b79dd7fe92f63fad75df189ace8bcc382e9f83bc78a1aed883bb06a494b0e174"
+   },
+   {
+    "id": "wifi-04",
+    "role": "split",
+    "layout": "WifiInfo text",
+    "encoding": "ascii",
+    "address": 2147544899,
+    "start": 2147544899,
+    "length": 378,
+    "invalid": "",
+    "value_sha256": "53eb3d20f0a807afca45ea1cf7bf1208ee19eebfebfe9bd80514b5c01da857f5"
+   },
+   {
+    "id": "wifi-05",
+    "role": "near-miss",
+    "layout": "WifiInfo text",
+    "encoding": "ascii",
+    "address": 2147549859,
+    "start": 2147549859,
+    "length": 395,
+    "invalid": "network name of 33 characters",
+    "value_sha256": null
+   },
+   {
+    "id": "wifi-06",
+    "role": "near-miss",
+    "layout": "WifiInfo text",
+    "encoding": "ascii",
+    "address": 2147560463,
+    "start": 2147560463,
+    "length": 374,
+    "invalid": "access-point address of five octets",
+    "value_sha256": null
+   },
+   {
+    "id": "wifi-07",
+    "role": "near-miss",
+    "layout": "beacon body",
+    "encoding": "binary",
+    "address": 2147567949,
+    "start": 2147567949,
+    "length": 66,
+    "invalid": "SSID element length of 33",
+    "value_sha256": null
+   },
+   {
+    "id": "wifi-08",
+    "role": "near-miss",
+    "layout": "WifiInfo text",
+    "encoding": "ascii",
+    "address": 2147610606,
+    "start": 2147610606,
+    "length": 18,
+    "invalid": "cut inside the network name at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "41c2e0c276940d31eea19f6c860c938be93618cf26037953df4075df08fda723",
+   "c2f2a80c5612fcddb034663341cb22e138a9358da6c35720f79fa522cf796db0"
+  ]
+ },
+ "bluetooth": {
+  "image_sha256": "e4e8e4b0a3062a521e4c305ee29036006c3b417bbb1be7c2704cd0fc319c2744",
+  "artefacts": [
+   {
+    "id": "bluetooth-01",
+    "role": "planted",
+    "layout": "bt_config section, Name first",
+    "encoding": "ascii",
+    "address": 2147517211,
+    "start": 2147517211,
+    "length": 89,
+    "invalid": "",
+    "value_sha256": "a5fd4b585358633a26370cf1f971126dbde3910e84f34331b86eeeb76bbfba65"
+   },
+   {
+    "id": "bluetooth-02",
+    "role": "planted",
+    "layout": "bt_config section, Name first",
+    "encoding": "utf-16le",
+    "address": 2147527851,
+    "start": 2147527851,
+    "length": 178,
+    "invalid": "",
+    "value_sha256": "a5fd4b585358633a26370cf1f971126dbde3910e84f34331b86eeeb76bbfba65"
+   },
+   {
+    "id": "bluetooth-03",
+    "role": "planted",
+    "layout": "bt_config section, Name second",
+    "encoding": "ascii",
+    "address": 2147535944,
+    "start": 2147535944,
+    "length": 112,
+    "invalid": "",
+    "value_sha256": "1163d83ab81de1feac0dc07bbc72b1719eb85d4d0c49b93e983c9ab1c9447ec2"
+   },
+   {
+    "id": "bluetooth-04",
+    "role": "planted",
+    "layout": "bt_config section, Name second",
+    "encoding": "utf-16le",
+    "address": 2147542444,
+    "start": 2147542444,
+    "length": 224,
+    "invalid": "",
+    "value_sha256": "1163d83ab81de1feac0dc07bbc72b1719eb85d4d0c49b93e983c9ab1c9447ec2"
+   },
+   {
+    "id": "bluetooth-05",
+    "role": "split",
+    "layout": "bt_config section, Name first",
+    "encoding": "ascii",
+    "address": 2147553236,
+    "start": 2147553236,
+    "length": 89,
+    "invalid": "",
+    "value_sha256": "e4265ec4078274a3721847d61e1c6fd2f002c800e2305d2bb8bb5c522903ea40"
+   },
+   {
+    "id": "bluetooth-06",
+    "role": "near-miss",
+    "layout": "bt_config section",
+    "encoding": "ascii",
+    "address": 2147561317,
+    "start": 2147561317,
+    "length": 86,
+    "invalid": "device address of five octets",
+    "value_sha256": null
+   },
+   {
+    "id": "bluetooth-07",
+    "role": "near-miss",
+    "layout": "bt_config section",
+    "encoding": "ascii",
+    "address": 2147566715,
+    "start": 2147566715,
+    "length": 89,
+    "invalid": "device address with a letter that is not hexadecimal",
+    "value_sha256": null
+   },
+   {
+    "id": "bluetooth-08",
+    "role": "near-miss",
+    "layout": "bt_config section",
+    "encoding": "ascii",
+    "address": 2147610612,
+    "start": 2147610612,
+    "length": 12,
+    "invalid": "cut inside the device address at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "b25007a84f6c096a1200a6449a2a8072af71a2c2b3037e760860400bf4c33458",
+   "a10f7b7a5f5fccee80c5b0dc6547a359fd29e48138a8e3d225eac6fa9aad3403"
+  ]
+ },
+ "cell": {
+  "image_sha256": "7d1177a23a610825ad97cdc043024567a420db4571f48f16521cdc395f6e889c",
+  "artefacts": [
+   {
+    "id": "cell-01",
+    "role": "planted",
+    "layout": "CellIdentityLte text",
+    "encoding": "ascii",
+    "address": 2147517781,
+    "start": 2147517781,
+    "length": 187,
+    "invalid": "",
+    "value_sha256": "2d7cc47bf2cb0b9caa721b428e905c9c187cfbdecdb4ad7c4c2380427187bbc9"
+   },
+   {
+    "id": "cell-02",
+    "role": "planted",
+    "layout": "CellIdentityLte text",
+    "encoding": "utf-16le",
+    "address": 2147526850,
+    "start": 2147526850,
+    "length": 374,
+    "invalid": "",
+    "value_sha256": "2d7cc47bf2cb0b9caa721b428e905c9c187cfbdecdb4ad7c4c2380427187bbc9"
+   },
+   {
+    "id": "cell-03",
+    "role": "split",
+    "layout": "CellIdentityLte text",
+    "encoding": "ascii",
+    "address": 2147536803,
+    "start": 2147536803,
+    "length": 187,
+    "invalid": "",
+    "value_sha256": "29fa238e3be4d769ce5838a79ac5777be569b09c0de09dc4d8cf34c6d736e282"
+   },
+   {
+    "id": "cell-04",
+    "role": "near-miss",
+    "layout": "CellIdentityLte text",
+    "encoding": "ascii",
+    "address": 2147544470,
+    "start": 2147544470,
+    "length": 180,
+    "invalid": "negative cell identity",
+    "value_sha256": null
+   },
+   {
+    "id": "cell-05",
+    "role": "near-miss",
+    "layout": "CellIdentityLte text",
+    "encoding": "ascii",
+    "address": 2147551919,
+    "start": 2147551919,
+    "length": 178,
+    "invalid": "country code of two digits",
+    "value_sha256": null
+   },
+   {
+    "id": "cell-06",
+    "role": "near-miss",
+    "layout": "CellIdentityLte text",
+    "encoding": "ascii",
+    "address": 2147594200,
+    "start": 2147594200,
+    "length": 40,
+    "invalid": "cut before the closing brace at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "663624cf7fce2b6a37a0095659269351eaff6fe17117404412aff2fc25a6c52a",
+   "6f9a71d9f15fca2a31288a7a4618d5541f0c3e88a1fdc620a7f3dd287d311a72"
+  ]
+ },
+ "keyboard": {
+  "image_sha256": "0d2678ccc06b62dca4ae91493b03be6c94c429e8b1eb82a0f5f16608808a660c",
+  "artefacts": [
+   {
+    "id": "keyboard-01",
+    "role": "planted",
+    "layout": "typedWord label",
+    "encoding": "ascii",
+    "address": 2147518495,
+    "start": 2147518495,
+    "length": 22,
+    "invalid": "",
+    "value_sha256": "16e6eb690415684a757ef3facfa050472cea0e3a75bee0619b5e884858f17da8"
+   },
+   {
+    "id": "keyboard-02",
+    "role": "planted",
+    "layout": "typedWord label",
+    "encoding": "utf-16le",
+    "address": 2147525185,
+    "start": 2147525185,
+    "length": 44,
+    "invalid": "",
+    "value_sha256": "16e6eb690415684a757ef3facfa050472cea0e3a75bee0619b5e884858f17da8"
+   },
+   {
+    "id": "keyboard-03",
+    "role": "planted",
+    "layout": "password label",
+    "encoding": "ascii",
+    "address": 2147533342,
+    "start": 2147533342,
+    "length": 25,
+    "invalid": "",
+    "value_sha256": "abef18628cfc4f9db874a219d7226d2ef15e477be7fe73d2ef9649421291b2fd"
+   },
+   {
+    "id": "keyboard-04",
+    "role": "planted",
+    "layout": "password label",
+    "encoding": "utf-16le",
+    "address": 2147542856,
+    "start": 2147542856,
+    "length": 50,
+    "invalid": "",
+    "value_sha256": "abef18628cfc4f9db874a219d7226d2ef15e477be7fe73d2ef9649421291b2fd"
+   },
+   {
+    "id": "keyboard-05",
+    "role": "planted",
+    "layout": "pin label",
+    "encoding": "ascii",
+    "address": 2147549797,
+    "start": 2147549797,
+    "length": 12,
+    "invalid": "",
+    "value_sha256": "1b0656a4593c112bc4b05b9a5311bc216c646ae9fb061753dd32361c4ce30188"
+   },
+   {
+    "id": "keyboard-06",
+    "role": "planted",
+    "layout": "pin label",
+    "encoding": "utf-16le",
+    "address": 2147561293,
+    "start": 2147561293,
+    "length": 24,
+    "invalid": "",
+    "value_sha256": "1b0656a4593c112bc4b05b9a5311bc216c646ae9fb061753dd32361c4ce30188"
+   },
+   {
+    "id": "keyboard-07",
+    "role": "planted",
+    "layout": "ClipData text, content shown",
+    "encoding": "ascii",
+    "address": 2147568265,
+    "start": 2147568265,
+    "length": 53,
+    "invalid": "",
+    "value_sha256": "178a70604b8f74972ecb01c32abf30a53459f349767bcef4888860f9aa74334f"
+   },
+   {
+    "id": "keyboard-08",
+    "role": "planted",
+    "layout": "ClipData text, content shown",
+    "encoding": "utf-16le",
+    "address": 2147577048,
+    "start": 2147577048,
+    "length": 106,
+    "invalid": "",
+    "value_sha256": "178a70604b8f74972ecb01c32abf30a53459f349767bcef4888860f9aa74334f"
+   },
+   {
+    "id": "keyboard-09",
+    "role": "split",
+    "layout": "typedWord label",
+    "encoding": "ascii",
+    "address": 2147586037,
+    "start": 2147586037,
+    "length": 22,
+    "invalid": "",
+    "value_sha256": "43401104f6d2a4bed8ae0ff9b0df7f2eaa3000ce9632bf1703ff32b50c9b2e70"
+   },
+   {
+    "id": "keyboard-10",
+    "role": "near-miss",
+    "layout": "pin label",
+    "encoding": "ascii",
+    "address": 2147593933,
+    "start": 2147593933,
+    "length": 8,
+    "invalid": "PIN of two digits",
+    "value_sha256": null
+   },
+   {
+    "id": "keyboard-11",
+    "role": "near-miss",
+    "layout": "pin label",
+    "encoding": "ascii",
+    "address": 2147602229,
+    "start": 2147602229,
+    "length": 12,
+    "invalid": "PIN with letters",
+    "value_sha256": null
+   },
+   {
+    "id": "keyboard-12",
+    "role": "near-miss",
+    "layout": "password label",
+    "encoding": "ascii",
+    "address": 2147608161,
+    "start": 2147608161,
+    "length": 13,
+    "invalid": "format placeholder as the value",
+    "value_sha256": null
+   },
+   {
+    "id": "keyboard-13",
+    "role": "near-miss",
+    "layout": "ClipData text, content hidden",
+    "encoding": "ascii",
+    "address": 2147617501,
+    "start": 2147617501,
+    "length": 31,
+    "invalid": "length only, no text",
+    "value_sha256": null
+   },
+   {
+    "id": "keyboard-14",
+    "role": "near-miss",
+    "layout": "typedWord label",
+    "encoding": "ascii",
+    "address": 2147659755,
+    "start": 2147659755,
+    "length": 21,
+    "invalid": "cut before the closing quote at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "394db24c8ea3239191008534a3b88c6fa3961bccb3381212baf2510afca53fc5",
+   "5b146e0884a5e04d169ffb8d0c063a94d5a58a6e426ac899ea9c11e28297688c"
+  ]
+ },
+ "location": {
+  "image_sha256": "7fc9fdd259e812b3b6fa67a7183699dd8c23206943078d2ebdad6307550da0e0",
+  "artefacts": [
+   {
+    "id": "location-01",
+    "role": "planted",
+    "layout": "NMEA GGA sentence",
+    "encoding": "ascii",
+    "address": 2147517246,
+    "start": 2147517246,
+    "length": 71,
+    "invalid": "",
+    "value_sha256": "6914eee7c31a5a74f84d60987f36b631489de4d095347011f75fee3788bd4776"
+   },
+   {
+    "id": "location-02",
+    "role": "planted",
+    "layout": "NMEA GGA sentence",
+    "encoding": "utf-16le",
+    "address": 2147525679,
+    "start": 2147525679,
+    "length": 142,
+    "invalid": "",
+    "value_sha256": "6914eee7c31a5a74f84d60987f36b631489de4d095347011f75fee3788bd4776"
+   },
+   {
+    "id": "location-03",
+    "role": "planted",
+    "layout": "NMEA RMC sentence",
+    "encoding": "ascii",
+    "address": 2147533939,
+    "start": 2147533939,
+    "length": 68,
+    "invalid": "",
+    "value_sha256": "ea7630d6233785dca033934535a896d86afd1b911192cf14211dbd96be80235a"
+   },
+   {
+    "id": "location-04",
+    "role": "planted",
+    "layout": "NMEA RMC sentence",
+    "encoding": "utf-16le",
+    "address": 2147544836,
+    "start": 2147544836,
+    "length": 136,
+    "invalid": "",
+    "value_sha256": "ea7630d6233785dca033934535a896d86afd1b911192cf14211dbd96be80235a"
+   },
+   {
+    "id": "location-05",
+    "role": "planted",
+    "layout": "Location text with accuracy",
+    "encoding": "ascii",
+    "address": 2147550089,
+    "start": 2147550089,
+    "length": 75,
+    "invalid": "",
+    "value_sha256": "aa8a81cc3812786f749643d02d0bf33911e6a7d789ae1682fe7d1197b506866a"
+   },
+   {
+    "id": "location-06",
+    "role": "planted",
+    "layout": "Location text with accuracy",
+    "encoding": "utf-16le",
+    "address": 2147559070,
+    "start": 2147559070,
+    "length": 150,
+    "invalid": "",
+    "value_sha256": "aa8a81cc3812786f749643d02d0bf33911e6a7d789ae1682fe7d1197b506866a"
+   },
+   {
+    "id": "location-07",
+    "role": "planted",
+    "layout": "Location text without accuracy",
+    "encoding": "ascii",
+    "address": 2147566696,
+    "start": 2147566696,
+    "length": 52,
+    "invalid": "",
+    "value_sha256": "e4fab0c4be2b5ba237198cabafe1332af60f7e3e617b2c44cd3dc935c4695227"
+   },
+   {
+    "id": "location-08",
+    "role": "planted",
+    "layout": "Location text without accuracy",
+    "encoding": "utf-16le",
+    "address": 2147576361,
+    "start": 2147576361,
+    "length": 104,
+    "invalid": "",
+    "value_sha256": "e4fab0c4be2b5ba237198cabafe1332af60f7e3e617b2c44cd3dc935c4695227"
+   },
+   {
+    "id": "location-09",
+    "role": "planted",
+    "layout": "geo address",
+    "encoding": "ascii",
+    "address": 2147584358,
+    "start": 2147584358,
+    "length": 20,
+    "invalid": "",
+    "value_sha256": "83a05e1deb1e099621a020f106a7a7943f5f3e758ae1728face9dc3790293584"
+   },
+   {
+    "id": "location-10",
+    "role": "planted",
+    "layout": "geo address",
+    "encoding": "utf-16le",
+    "address": 2147592066,
+    "start": 2147592066,
+    "length": 40,
+    "invalid": "",
+    "value_sha256": "83a05e1deb1e099621a020f106a7a7943f5f3e758ae1728face9dc3790293584"
+   },
+   {
+    "id": "location-11",
+    "role": "planted",
+    "layout": "Location object slots",
+    "encoding": "binary",
+    "address": 2147599096,
+    "start": 2147599096,
+    "length": 48,
+    "invalid": "",
+    "value_sha256": "acbf4a0ba94abf525515c91f0333101a71d62e164b464cb691f6989064fadd9b"
+   },
+   {
+    "id": "location-12",
+    "role": "split",
+    "layout": "NMEA GGA sentence",
+    "encoding": "ascii",
+    "address": 2147610589,
+    "start": 2147610589,
+    "length": 71,
+    "invalid": "",
+    "value_sha256": "982fb81ab10ae24afef052ebcf0d0eb6e3532fcd9fc11915a4c868bb600663a7"
+   },
+   {
+    "id": "location-13",
+    "role": "near-miss",
+    "layout": "NMEA GGA sentence",
+    "encoding": "ascii",
+    "address": 2147615470,
+    "start": 2147615470,
+    "length": 71,
+    "invalid": "fix quality 0, no fix",
+    "value_sha256": null
+   },
+   {
+    "id": "location-14",
+    "role": "near-miss",
+    "layout": "NMEA GGA sentence",
+    "encoding": "ascii",
+    "address": 2147626330,
+    "start": 2147626330,
+    "length": 71,
+    "invalid": "latitude of 91 degrees",
+    "value_sha256": null
+   },
+   {
+    "id": "location-15",
+    "role": "near-miss",
+    "layout": "Location text with accuracy",
+    "encoding": "ascii",
+    "address": 2147631736,
+    "start": 2147631736,
+    "length": 59,
+    "invalid": "latitude of 95 degrees",
+    "value_sha256": null
+   },
+   {
+    "id": "location-16",
+    "role": "near-miss",
+    "layout": "geo address",
+    "encoding": "ascii",
+    "address": 2147641726,
+    "start": 2147641726,
+    "length": 24,
+    "invalid": "longitude of -191 degrees",
+    "value_sha256": null
+   },
+   {
+    "id": "location-17",
+    "role": "near-miss",
+    "layout": "Location text with accuracy",
+    "encoding": "ascii",
+    "address": 2147684334,
+    "start": 2147684334,
+    "length": 18,
+    "invalid": "cut inside the latitude at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "ae0a25d007d99b46b8388220d7199723a66e8bbeb2708beeaa4bde67e7673888",
+   "8519e2daf4df3976706f5838312c465b6fad88477d273a22d62202aebf55d55e"
+  ]
+ },
+ "search": {
+  "image_sha256": "611ed600dbd4d75c8ee439bc67e68857c35ce44f31d285a04770959c0eecb1cf",
+  "artefacts": [
+   {
+    "id": "search-01",
+    "role": "planted",
+    "layout": "Google search address",
+    "encoding": "ascii",
+    "address": 2147519704,
+    "start": 2147519692,
+    "length": 59,
+    "invalid": "",
+    "value_sha256": "676549966f87094222f8d990b8776af91995f88780dc43355b2592bf37409029"
+   },
+   {
+    "id": "search-02",
+    "role": "planted",
+    "layout": "Google search address",
+    "encoding": "utf-16le",
+    "address": 2147525078,
+    "start": 2147525054,
+    "length": 118,
+    "invalid": "",
+    "value_sha256": "676549966f87094222f8d990b8776af91995f88780dc43355b2592bf37409029"
+   },
+   {
+    "id": "search-03",
+    "role": "planted",
+    "layout": "Google search address, query not first",
+    "encoding": "ascii",
+    "address": 2147535580,
+    "start": 2147535568,
+    "length": 69,
+    "invalid": "",
+    "value_sha256": "e9f521c05683c15d732aa12b9233ec1626a566c2ac61c1c323a0d22c824f877f"
+   },
+   {
+    "id": "search-04",
+    "role": "planted",
+    "layout": "Google search address, query not first",
+    "encoding": "utf-16le",
+    "address": 2147543982,
+    "start": 2147543958,
+    "length": 138,
+    "invalid": "",
+    "value_sha256": "e9f521c05683c15d732aa12b9233ec1626a566c2ac61c1c323a0d22c824f877f"
+   },
+   {
+    "id": "search-05",
+    "role": "split",
+    "layout": "Google search address",
+    "encoding": "ascii",
+    "address": 2147553263,
+    "start": 2147553251,
+    "length": 59,
+    "invalid": "",
+    "value_sha256": "5fca98424b6e2e7b8827911f7e648bc70364afc53fe6dd0bc640d074b061b418"
+   },
+   {
+    "id": "search-06",
+    "role": "near-miss",
+    "layout": "Google search address",
+    "encoding": "ascii",
+    "address": 2147558052,
+    "start": 2147558052,
+    "length": 60,
+    "invalid": "only an oq parameter, no q",
+    "value_sha256": null
+   },
+   {
+    "id": "search-07",
+    "role": "near-miss",
+    "layout": "Google search address",
+    "encoding": "ascii",
+    "address": 2147568584,
+    "start": 2147568584,
+    "length": 51,
+    "invalid": "maps path, not the search path",
+    "value_sha256": null
+   },
+   {
+    "id": "search-08",
+    "role": "near-miss",
+    "layout": "Google search address",
+    "encoding": "ascii",
+    "address": 2147610593,
+    "start": 2147610593,
+    "length": 31,
+    "invalid": "cut before the query value at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "8285b5b0134066d6d2e78cc81814c205934e0bd8442c32c100502f54f7f06fbe",
+   "d9e9ea6873e09be1eab01d33f8560278a6dcbf3a74f52a31df78a558b806ac86"
+  ]
+ },
+ "camera": {
+  "image_sha256": "0c10941aa2a66ca99f433751ec652e7dccd8b971ab2525c707ab5ee87ed8fe56",
+  "artefacts": [
+   {
+    "id": "camera-01",
+    "role": "planted",
+    "layout": "camera file path",
+    "encoding": "ascii",
+    "address": 2147519265,
+    "start": 2147519265,
+    "length": 55,
+    "invalid": "",
+    "value_sha256": "d8b46b5f3fca0fe545cb72d64703873d085d04e59e4ed6e3823290e5ef989744"
+   },
+   {
+    "id": "camera-02",
+    "role": "planted",
+    "layout": "camera file path",
+    "encoding": "utf-16le",
+    "address": 2147528144,
+    "start": 2147528144,
+    "length": 110,
+    "invalid": "",
+    "value_sha256": "d8b46b5f3fca0fe545cb72d64703873d085d04e59e4ed6e3823290e5ef989744"
+   },
+   {
+    "id": "camera-03",
+    "role": "planted",
+    "layout": "EXIF date and time",
+    "encoding": "ascii",
+    "address": 2147533951,
+    "start": 2147533951,
+    "length": 20,
+    "invalid": "",
+    "value_sha256": "730a968e71e625442c8cf685697bcd13f5d7d2f69219089cc9721aa05ef0de60"
+   },
+   {
+    "id": "camera-04",
+    "role": "planted",
+    "layout": "EXIF date and time",
+    "encoding": "utf-16le",
+    "address": 2147541320,
+    "start": 2147541320,
+    "length": 40,
+    "invalid": "",
+    "value_sha256": "730a968e71e625442c8cf685697bcd13f5d7d2f69219089cc9721aa05ef0de60"
+   },
+   {
+    "id": "camera-05",
+    "role": "split",
+    "layout": "camera file path",
+    "encoding": "ascii",
+    "address": 2147553253,
+    "start": 2147553253,
+    "length": 55,
+    "invalid": "",
+    "value_sha256": "8221397fb275e35ba6dcfafd5b71e77c13076fe663e783957f83f809e90d6f09"
+   },
+   {
+    "id": "camera-06",
+    "role": "near-miss",
+    "layout": "EXIF date and time",
+    "encoding": "ascii",
+    "address": 2147559984,
+    "start": 2147559984,
+    "length": 20,
+    "invalid": "month 13",
+    "value_sha256": null
+   },
+   {
+    "id": "camera-07",
+    "role": "near-miss",
+    "layout": "EXIF date and time",
+    "encoding": "ascii",
+    "address": 2147568280,
+    "start": 2147568280,
+    "length": 20,
+    "invalid": "hour 25",
+    "value_sha256": null
+   },
+   {
+    "id": "camera-08",
+    "role": "near-miss",
+    "layout": "EXIF date and time",
+    "encoding": "ascii",
+    "address": 2147575018,
+    "start": 2147575018,
+    "length": 20,
+    "invalid": "no null after the seconds",
+    "value_sha256": null
+   },
+   {
+    "id": "camera-09",
+    "role": "near-miss",
+    "layout": "camera file path",
+    "encoding": "ascii",
+    "address": 2147618769,
+    "start": 2147618769,
+    "length": 47,
+    "invalid": "cut before the file extension at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "75d7042fa41b8138342db830fcc09390971496a708a5445bb1266c58fa499431",
+   "97af33872a0d167d0d139b614938bddd2a8ff157be66f108875d922781783676"
+  ]
+ },
+ "appdb": {
+  "image_sha256": "9863059112d0960a09e8b39c08f6640c81e13abcb179d053b91cd50e0dff9b67",
+  "artefacts": [
+   {
+    "id": "appdb-01",
+    "role": "planted",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147516416,
+    "start": 2147516416,
+    "length": 4096,
+    "invalid": "",
+    "value_sha256": "413a2fa23ba584a9860bb8f9ca931bddd680e9bfee316957cf6fc9f3aebf4d1a"
+   },
+   {
+    "id": "appdb-02",
+    "role": "planted",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147516416,
+    "start": 2147516416,
+    "length": 4096,
+    "invalid": "",
+    "value_sha256": "01b1dc14abb5c1f96f4f0e335f83a41ed1f45d75d43b17d1af7821a07e072a27"
+   },
+   {
+    "id": "appdb-03",
+    "role": "planted",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147516416,
+    "start": 2147516416,
+    "length": 4096,
+    "invalid": "",
+    "value_sha256": "216b69a718f92781792bbeeb3bdbe9211e203d69e026953dc2c4b669b817dea1"
+   },
+   {
+    "id": "appdb-04",
+    "role": "planted",
+    "layout": "database header page",
+    "encoding": "binary",
+    "address": 2147524608,
+    "start": 2147524608,
+    "length": 4096,
+    "invalid": "",
+    "value_sha256": "900e856519daef12f9a60ad3e5d335ec8b52a399bdcdfdbf28f6191018aa3ccf"
+   },
+   {
+    "id": "appdb-05",
+    "role": "split",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147534848,
+    "start": 2147534848,
+    "length": 4096,
+    "invalid": "",
+    "value_sha256": "0fc88cec481be9858d82085681e0007cfcd6094fde3dbdb5cdef74f865653080"
+   },
+   {
+    "id": "appdb-06",
+    "role": "split",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147534848,
+    "start": 2147534848,
+    "length": 4096,
+    "invalid": "",
+    "value_sha256": "4415f22b76260d3b6abcd65e55e6f1a4b65273c6c1dd20d8d6a0bbbfadcf8418"
+   },
+   {
+    "id": "appdb-07",
+    "role": "split",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147534848,
+    "start": 2147534848,
+    "length": 4096,
+    "invalid": "",
+    "value_sha256": "f1c8fc0f9a3a5ecd5cb9d92427821c0584e78a8d270d8547977d12436edbccc8"
+   },
+   {
+    "id": "appdb-08",
+    "role": "near-miss",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147540992,
+    "start": 2147540992,
+    "length": 4096,
+    "invalid": "a record whose columns are longer than its payload",
+    "value_sha256": null
+   },
+   {
+    "id": "appdb-09",
+    "role": "near-miss",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147549184,
+    "start": 2147549184,
+    "length": 4096,
+    "invalid": "a cell pointer inside the page header",
+    "value_sha256": null
+   },
+   {
+    "id": "appdb-10",
+    "role": "near-miss",
+    "layout": "database header page",
+    "encoding": "binary",
+    "address": 2147557376,
+    "start": 2147557376,
+    "length": 4096,
+    "invalid": "page size 3000, not a power of two",
+    "value_sha256": null
+   },
+   {
+    "id": "appdb-11",
+    "role": "near-miss",
+    "layout": "table leaf page",
+    "encoding": "binary",
+    "address": 2147600384,
+    "start": 2147600384,
+    "length": 2048,
+    "invalid": "first half only at the end of the range, cells missing",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "7167705b1ff320e72220dd53a70846633ac404a2f0eda52903ad2a47d93b6b39",
+   "6b62afc1d1077c908e41402e3f5c9041456a3eeba5e766f2df85d6ad7edca925"
+  ]
+ },
+ "messaging": {
+  "image_sha256": "4d18eca32be859074c5ba3d0ac2f7bbfb941e23cfeb754917133d8827a4a65b0",
+  "artefacts": [
+   {
+    "id": "messaging-01",
+    "role": "planted",
+    "layout": "Telegram package name",
+    "encoding": "ascii",
+    "address": 2147517942,
+    "start": 2147517931,
+    "length": 50,
+    "invalid": "",
+    "value_sha256": "e0010723c3e3595aa3b93016e2f0c4bcd7a68e53d6a0834f48ab08edd7308344"
+   },
+   {
+    "id": "messaging-02",
+    "role": "planted",
+    "layout": "Telegram package name",
+    "encoding": "utf-16le",
+    "address": 2147527557,
+    "start": 2147527535,
+    "length": 100,
+    "invalid": "",
+    "value_sha256": "e0010723c3e3595aa3b93016e2f0c4bcd7a68e53d6a0834f48ab08edd7308344"
+   },
+   {
+    "id": "messaging-03",
+    "role": "planted",
+    "layout": "Telegram share address",
+    "encoding": "ascii",
+    "address": 2147533458,
+    "start": 2147533450,
+    "length": 24,
+    "invalid": "",
+    "value_sha256": "bf4a3884a0b55f188f50722639e97f5c0e826a7457bd57dd1838ca40a31dc95c"
+   },
+   {
+    "id": "messaging-04",
+    "role": "planted",
+    "layout": "Telegram share address",
+    "encoding": "utf-16le",
+    "address": 2147543329,
+    "start": 2147543313,
+    "length": 48,
+    "invalid": "",
+    "value_sha256": "bf4a3884a0b55f188f50722639e97f5c0e826a7457bd57dd1838ca40a31dc95c"
+   },
+   {
+    "id": "messaging-05",
+    "role": "planted",
+    "layout": "Snapchat package name",
+    "encoding": "ascii",
+    "address": 2147552369,
+    "start": 2147552358,
+    "length": 48,
+    "invalid": "",
+    "value_sha256": "f8537a6b3e6d0de46731c30c408e75d3cc92e8d00fa425849341ccb4c4e52fe7"
+   },
+   {
+    "id": "messaging-06",
+    "role": "planted",
+    "layout": "Snapchat package name",
+    "encoding": "utf-16le",
+    "address": 2147560326,
+    "start": 2147560304,
+    "length": 96,
+    "invalid": "",
+    "value_sha256": "f8537a6b3e6d0de46731c30c408e75d3cc92e8d00fa425849341ccb4c4e52fe7"
+   },
+   {
+    "id": "messaging-07",
+    "role": "planted",
+    "layout": "Messenger package name",
+    "encoding": "ascii",
+    "address": 2147569552,
+    "start": 2147569541,
+    "length": 45,
+    "invalid": "",
+    "value_sha256": "bbb5e4f3f3d7a8772333da9a06856607ebad80f6d857109881ce5ee4ccf81934"
+   },
+   {
+    "id": "messaging-08",
+    "role": "planted",
+    "layout": "Messenger package name",
+    "encoding": "utf-16le",
+    "address": 2147574057,
+    "start": 2147574035,
+    "length": 90,
+    "invalid": "",
+    "value_sha256": "bbb5e4f3f3d7a8772333da9a06856607ebad80f6d857109881ce5ee4ccf81934"
+   },
+   {
+    "id": "messaging-09",
+    "role": "split",
+    "layout": "Telegram package name",
+    "encoding": "ascii",
+    "address": 2147586034,
+    "start": 2147586023,
+    "length": 50,
+    "invalid": "",
+    "value_sha256": "e0010723c3e3595aa3b93016e2f0c4bcd7a68e53d6a0834f48ab08edd7308344"
+   },
+   {
+    "id": "messaging-10",
+    "role": "near-miss",
+    "layout": "Telegram package name",
+    "encoding": "ascii",
+    "address": 2147593080,
+    "start": 2147593080,
+    "length": 54,
+    "invalid": "another package whose name starts the same",
+    "value_sha256": null
+   },
+   {
+    "id": "messaging-11",
+    "role": "near-miss",
+    "layout": "Telegram share address",
+    "encoding": "ascii",
+    "address": 2147599905,
+    "start": 2147599905,
+    "length": 28,
+    "invalid": "another site whose name ends in t.me",
+    "value_sha256": null
+   },
+   {
+    "id": "messaging-12",
+    "role": "near-miss",
+    "layout": "Snapchat package name",
+    "encoding": "ascii",
+    "address": 2147643364,
+    "start": 2147643364,
+    "length": 28,
+    "invalid": "cut inside the package name at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "0f6a0b69ef5d46b1485d5fce2a6f21652396ca87ceb0b48e5fb1506d625e4df0",
+   "dcd0039d7f1051aa6981f6261fad4de57200b8eeedb07fcd24d183ad43b78f1c"
+  ]
+ },
+ "email": {
+  "image_sha256": "63a70284fc4d59140dd036d4f83c15be144c2a7ad217a726e1f46551c85ea51b",
+  "artefacts": [
+   {
+    "id": "email-01",
+    "role": "planted",
+    "layout": "email address",
+    "encoding": "ascii",
+    "address": 2147518668,
+    "start": 2147518668,
+    "length": 23,
+    "invalid": "",
+    "value_sha256": "4ab3ff687feba7a5d6826cbc12100637d21fa3a11fc5160efc93ca1219800643"
+   },
+   {
+    "id": "email-02",
+    "role": "planted",
+    "layout": "email address",
+    "encoding": "utf-16le",
+    "address": 2147525661,
+    "start": 2147525661,
+    "length": 46,
+    "invalid": "",
+    "value_sha256": "4ab3ff687feba7a5d6826cbc12100637d21fa3a11fc5160efc93ca1219800643"
+   },
+   {
+    "id": "email-03",
+    "role": "planted",
+    "layout": "Subject header line",
+    "encoding": "ascii",
+    "address": 2147536127,
+    "start": 2147536125,
+    "length": 42,
+    "invalid": "",
+    "value_sha256": "388129fa22fe4d8425cd5983eb79f8ddb8e7393fab470569bdb73d3140f01727"
+   },
+   {
+    "id": "email-04",
+    "role": "planted",
+    "layout": "Subject header line",
+    "encoding": "utf-16le",
+    "address": 2147542273,
+    "start": 2147542269,
+    "length": 84,
+    "invalid": "",
+    "value_sha256": "388129fa22fe4d8425cd5983eb79f8ddb8e7393fab470569bdb73d3140f01727"
+   },
+   {
+    "id": "email-05",
+    "role": "split",
+    "layout": "email address",
+    "encoding": "ascii",
+    "address": 2147553269,
+    "start": 2147553269,
+    "length": 23,
+    "invalid": "",
+    "value_sha256": "2845986e55364405b6b23c82a49680139563d939b2d81e1df1440bbef01ca9ab"
+   },
+   {
+    "id": "email-06",
+    "role": "near-miss",
+    "layout": "email address",
+    "encoding": "ascii",
+    "address": 2147560824,
+    "start": 2147560824,
+    "length": 77,
+    "invalid": "local part of 65 characters",
+    "value_sha256": null
+   },
+   {
+    "id": "email-07",
+    "role": "near-miss",
+    "layout": "email address",
+    "encoding": "ascii",
+    "address": 2147566169,
+    "start": 2147566169,
+    "length": 24,
+    "invalid": "two dots together in the local part",
+    "value_sha256": null
+   },
+   {
+    "id": "email-08",
+    "role": "near-miss",
+    "layout": "email address",
+    "encoding": "ascii",
+    "address": 2147610608,
+    "start": 2147610608,
+    "length": 16,
+    "invalid": "cut inside the domain at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "02933746e5e36c1a8c2b0c4173aacee757adf62c5b32a38aaa0459851cf77200",
+   "b77d0fdd624972bb59e08fbbbb3e6bcd96677470478d0dce1a657c9ba447d73f"
+  ]
+ },
+ "carve": {
+  "image_sha256": "1569d2e392aecec27cbdcbf535705bdd5c2a68b02e5074836638bde171ea59f3",
+  "artefacts": [
+   {
+    "id": "carve-01",
+    "role": "planted",
+    "layout": "PNG picture",
+    "encoding": "binary",
+    "address": 2147518160,
+    "start": 2147518160,
+    "length": 1820,
+    "invalid": "",
+    "value_sha256": "1862da702f677492794d917c4521590f38ab0ab567d4224736d1601e88b7745f"
+   },
+   {
+    "id": "carve-02",
+    "role": "planted",
+    "layout": "JPEG picture",
+    "encoding": "binary",
+    "address": 2147526580,
+    "start": 2147526580,
+    "length": 670,
+    "invalid": "",
+    "value_sha256": "5f22b03a2cd868ff505967b9e26635916456aaba4fdad900272b678dd5b6d0ef"
+   },
+   {
+    "id": "carve-03",
+    "role": "split",
+    "layout": "PNG picture",
+    "encoding": "binary",
+    "address": 2147535986,
+    "start": 2147535986,
+    "length": 1820,
+    "invalid": "",
+    "value_sha256": "095d0967c2fe79dd5ba26f394c752d0b60449b91b27fef3c8f663d10a4dc73be"
+   },
+   {
+    "id": "carve-04",
+    "role": "near-miss",
+    "layout": "PNG picture",
+    "encoding": "binary",
+    "address": 2147542013,
+    "start": 2147542013,
+    "length": 1820,
+    "invalid": "one byte changed inside the IDAT chunk, so its CRC is wrong",
+    "value_sha256": null
+   },
+   {
+    "id": "carve-05",
+    "role": "near-miss",
+    "layout": "JPEG picture",
+    "encoding": "binary",
+    "address": 2147550894,
+    "start": 2147550894,
+    "length": 668,
+    "invalid": "end marker removed",
+    "value_sha256": null
+   },
+   {
+    "id": "carve-06",
+    "role": "near-miss",
+    "layout": "PNG picture",
+    "encoding": "binary",
+    "address": 2147592432,
+    "start": 2147592432,
+    "length": 1808,
+    "invalid": "cut before the IEND chunk at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "92b44641a1ec8bb497c3331cebf8c6d19d1fd62598bc3ae10bcfbe1a3ee1a671",
+   "1e686b925d2a98d77f79108588503f0947acca62cb6e697105e939a2fab4b29f"
+  ]
+ },
+ "patterns": {
+  "image_sha256": "450ff1e75bbbf172fe81fe65736c4d960c149591a29098296f6348b2b9c1793b",
+  "artefacts": [
+   {
+    "id": "patterns-01",
+    "role": "planted",
+    "layout": "url",
+    "encoding": "ascii",
+    "address": 2147519503,
+    "start": 2147519503,
+    "length": 43,
+    "invalid": "",
+    "value_sha256": "4f9111eef8ccbb3ab4d83a034bf6659b6d38693ebb486810657f7df3d464a485"
+   },
+   {
+    "id": "patterns-02",
+    "role": "planted",
+    "layout": "url",
+    "encoding": "utf-16le",
+    "address": 2147528405,
+    "start": 2147528405,
+    "length": 86,
+    "invalid": "",
+    "value_sha256": "9866d768f5e892660b1ac2d65cf8852272a88c579a6d7fa9edceb81853cabd76"
+   },
+   {
+    "id": "patterns-03",
+    "role": "planted",
+    "layout": "email",
+    "encoding": "ascii",
+    "address": 2147536065,
+    "start": 2147536065,
+    "length": 23,
+    "invalid": "",
+    "value_sha256": "dc84e3480e6ab49cfeee85cb40b8cd97cd1677c211d09cc4c21ff7c9e256847b"
+   },
+   {
+    "id": "patterns-04",
+    "role": "planted",
+    "layout": "email",
+    "encoding": "utf-16le",
+    "address": 2147541263,
+    "start": 2147541263,
+    "length": 46,
+    "invalid": "",
+    "value_sha256": "e24d7bd8a8e3429c06977d0fbcf013f7eed571283669e3e3c2a4ddea35778cab"
+   },
+   {
+    "id": "patterns-05",
+    "role": "planted",
+    "layout": "ipv4",
+    "encoding": "ascii",
+    "address": 2147551807,
+    "start": 2147551807,
+    "length": 12,
+    "invalid": "",
+    "value_sha256": "2923cfb288782efdab825523ad66b1a07292cecec0dfb781fa587144ff0dceec"
+   },
+   {
+    "id": "patterns-06",
+    "role": "planted",
+    "layout": "ipv4",
+    "encoding": "utf-16le",
+    "address": 2147558157,
+    "start": 2147558157,
+    "length": 26,
+    "invalid": "",
+    "value_sha256": "ec1e00aebb0e5395e1b0e11a445dffb326ec538a66f64ee975a8acb95f326212"
+   },
+   {
+    "id": "patterns-07",
+    "role": "planted",
+    "layout": "mac",
+    "encoding": "ascii",
+    "address": 2147566794,
+    "start": 2147566794,
+    "length": 17,
+    "invalid": "",
+    "value_sha256": "ad6a30c40c02e07a2187dbb5313c75e9f209b0737481644ec85a58bb35684244"
+   },
+   {
+    "id": "patterns-08",
+    "role": "planted",
+    "layout": "mac",
+    "encoding": "utf-16le",
+    "address": 2147576963,
+    "start": 2147576963,
+    "length": 34,
+    "invalid": "",
+    "value_sha256": "b50c703321a901e19d0a346a6d97055ef87d70b1c4eaf4df367f61791811af77"
+   },
+   {
+    "id": "patterns-09",
+    "role": "planted",
+    "layout": "wifi_ssid",
+    "encoding": "ascii",
+    "address": 2147582712,
+    "start": 2147582712,
+    "length": 22,
+    "invalid": "",
+    "value_sha256": "88d7f87a3ae96a9e1ea1788883ac7d25cbcc1605e8637da64e8dcb07e9a84b87"
+   },
+   {
+    "id": "patterns-10",
+    "role": "planted",
+    "layout": "wifi_ssid",
+    "encoding": "utf-16le",
+    "address": 2147592318,
+    "start": 2147592318,
+    "length": 44,
+    "invalid": "",
+    "value_sha256": "fa314b3fc5b13f45d4bd8d66fc8555798ad1783d3d12c30de1a7ccdfbeefab41"
+   },
+   {
+    "id": "patterns-11",
+    "role": "planted",
+    "layout": "phone_e164",
+    "encoding": "ascii",
+    "address": 2147601829,
+    "start": 2147601829,
+    "length": 13,
+    "invalid": "",
+    "value_sha256": "d24070b92a4e85865ec27fd452a98e38798a92899469fe43df858861adf348ab"
+   },
+   {
+    "id": "patterns-12",
+    "role": "planted",
+    "layout": "phone_e164",
+    "encoding": "utf-16le",
+    "address": 2147607520,
+    "start": 2147607520,
+    "length": 26,
+    "invalid": "",
+    "value_sha256": "709d34b34879fcdb6731e5d72d90728e51a39d7c7bbade015c0631b80d67dde6"
+   },
+   {
+    "id": "patterns-13",
+    "role": "planted",
+    "layout": "jwt",
+    "encoding": "ascii",
+    "address": 2147617902,
+    "start": 2147617902,
+    "length": 65,
+    "invalid": "",
+    "value_sha256": "fdd239cd8e3b1c635c93681eb2d1aa6f4349dba37463e15143c032378f975f9e"
+   },
+   {
+    "id": "patterns-14",
+    "role": "planted",
+    "layout": "jwt",
+    "encoding": "utf-16le",
+    "address": 2147623651,
+    "start": 2147623651,
+    "length": 130,
+    "invalid": "",
+    "value_sha256": "8b3420d2c116184cc69ace0dd72f2b34ea833f96a4e71b196077c3746c743d67"
+   },
+   {
+    "id": "patterns-15",
+    "role": "planted",
+    "layout": "json_secret_field",
+    "encoding": "ascii",
+    "address": 2147633826,
+    "start": 2147633826,
+    "length": 28,
+    "invalid": "",
+    "value_sha256": "e063c08e060cd31531db59d49718b3ad8e69101af90cb4eb89f1b687a4aadcc8"
+   },
+   {
+    "id": "patterns-16",
+    "role": "planted",
+    "layout": "json_secret_field",
+    "encoding": "utf-16le",
+    "address": 2147640012,
+    "start": 2147640012,
+    "length": 56,
+    "invalid": "",
+    "value_sha256": "50efbb487173e130af48c6bcdde612811034f5dd305540e9e3333a2694d28582"
+   },
+   {
+    "id": "patterns-17",
+    "role": "split",
+    "layout": "url",
+    "encoding": "ascii",
+    "address": 2147651563,
+    "start": 2147651563,
+    "length": 43,
+    "invalid": "",
+    "value_sha256": "c6b5ab6c533fa9d8b8bdba1b355893479e35c2f3c4faee491f8e4ab055d588da"
+   },
+   {
+    "id": "patterns-18",
+    "role": "near-miss",
+    "layout": "ipv4",
+    "encoding": "ascii",
+    "address": 2147658488,
+    "start": 2147658488,
+    "length": 14,
+    "invalid": "last octet 256",
+    "value_sha256": null
+   },
+   {
+    "id": "patterns-19",
+    "role": "near-miss",
+    "layout": "mac",
+    "encoding": "ascii",
+    "address": 2147666054,
+    "start": 2147666054,
+    "length": 14,
+    "invalid": "five groups",
+    "value_sha256": null
+   },
+   {
+    "id": "patterns-20",
+    "role": "near-miss",
+    "layout": "jwt",
+    "encoding": "ascii",
+    "address": 2147675139,
+    "start": 2147675139,
+    "length": 64,
+    "invalid": "two parts, no second dot",
+    "value_sha256": null
+   },
+   {
+    "id": "patterns-21",
+    "role": "near-miss",
+    "layout": "phone_e164",
+    "encoding": "ascii",
+    "address": 2147683847,
+    "start": 2147683847,
+    "length": 17,
+    "invalid": "sixteen digits",
+    "value_sha256": null
+   },
+   {
+    "id": "patterns-22",
+    "role": "near-miss",
+    "layout": "json_secret_field",
+    "encoding": "ascii",
+    "address": 2147725288,
+    "start": 2147725288,
+    "length": 24,
+    "invalid": "cut before the closing quote at the end of the range",
+    "value_sha256": null
+   }
+  ],
+  "decoys_sha256": [
+   "20ba6cd5ec2ce7f4906e3624963d20c0d61fb0e7584f3e1420e6a0fae9990e2b",
+   "c30287a3309a64b6de0706876dbd78c2abad454577b655e65d789a380a0e1d0d"
+  ]
+ }
+}

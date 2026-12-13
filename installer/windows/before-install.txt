@@ -1,0 +1,62 @@
+Unbreakable Forensics
+=====================
+
+What this installs
+------------------
+A desktop window and a command line for reading Android memory images, for
+my university project. It reads images. It never writes to them.
+"Unbreakable" is the project's name, not a claim that the software is
+tamper-proof, infallible, accredited or able to recover everything.
+
+What it needs
+-------------
+Python 3.10 or newer from python.org, installed with the "tcl/tk and IDLE"
+option. The setup checks this first and stops, without installing anything,
+if no suitable Python is found.
+
+Where it goes
+-------------
+For your Windows account only, by default in
+  %LOCALAPPDATA%\Programs\Unbreakable Forensics
+It makes its own Python environment in the "runtime" folder there, from the
+copy of the program inside this setup, without downloading anything. Your
+other Python installations and projects are not changed.
+
+What it adds
+------------
+- Start menu: "Unbreakable Forensics" (the window), "Unbreakable Forensics
+  command line" (a Command Prompt where the unbreakableforensics command
+  works) and "Uninstall Unbreakable Forensics".
+- A desktop shortcut, only if you tick it.
+
+What it does not do
+-------------------
+It does not need administrator rights, start a service, change system
+settings, contact a phone or emulator, or send anything over the network.
+Nothing talks to a device until you choose "Capture from a device" in the window.
+
+Uninstalling
+------------
+Settings > Apps > Unbreakable Forensics > Uninstall. This removes the install
+folder, including its runtime. It does not remove your case folders,
+captures, reports or the window's settings file
+(%APPDATA%\UnbreakableForensics\gui-settings.json).
+
+The setup program is not code-signed, so Windows SmartScreen may show
+"Windows protected your PC". Choose "More info", check the name, then
+"Run anyway" only if you got the file from the project's own GitHub page.
+
+From 0.27.0 the wizard also installs LEMON v2.0, the separate memory
+collector by EURECOM S3, in the "lemon" folder here, with its licence
+(GPL-2.0) and its source code. The files are the unchanged release files.
+The build checks each SHA-256 before packing them. The window uses the one
+for the phone's CPU when no other LEMON file is chosen.
+
+From 0.33.0 it also installs the evidence viewer (ufviewer.exe, written in
+Rust) in the "viewer" folder here, with a Start menu shortcut, "Unbreakable
+Forensics viewer". It opens the viewer.sqlite that the bundle command writes,
+and the image, read-only. Uninstalling removes it. It does not remove the
+viewer-tags.json files it keeps beside your bundles.
+
+From 0.34.0 "Open in viewer" in the window opens the viewer on the run, and
+"Open main program" in the viewer opens the window.

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unbreakableforensics"
+dynamic = ["version"]
+description = "Read Android RAM images in LiME format: search, report and look for signs of kernel compromise, validated against seeded ground truth."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Ferdia McAnespy" }]
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Security",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+unbreakableforensics = "unbreakableforensics.cli:main"
+
+[project.gui-scripts]
+unbreakableforensics-gui = "unbreakableforensics.gui.app:main"
+
+[project.urls]
+"LiME format" = "https://github.com/504ensicsLabs/LiME"
+"LEMON collector" = "https://github.com/eurecom-s3/lemon"
+
+[tool.setuptools]
+packages = ["unbreakableforensics", "unbreakableforensics.cli", "unbreakableforensics.collect", "unbreakableforensics.importers", "unbreakableforensics.kernel", "unbreakableforensics.gui", "unbreakableforensics.phone", "unbreakableforensics.reverse"]
+
+[tool.setuptools.dynamic]
+version = { attr = "unbreakableforensics.__version__" }
+
+[tool.setuptools.package-data]
+unbreakableforensics = ["data/*.json"]
+"unbreakableforensics.gui" = ["assets/*.png", "assets/*.ico"]
+"unbreakableforensics.reverse" = ["ghidra_scripts/*.java"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

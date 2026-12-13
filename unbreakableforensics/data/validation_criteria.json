@@ -1,0 +1,200 @@
+{
+  "AC-01-S": {
+    "checks": ["V02", "V12"],
+    "tests": [
+      ["test_lime.py", "test_round_trip_two_ranges"],
+      ["test_lime.py", "test_padded_and_raw_layouts"],
+      ["test_lime.py", "test_chunks_own_every_byte_exactly_once"]
+    ]
+  },
+  "AC-02-S": {
+    "checks": ["V14", "V17"],
+    "tests": [
+      ["test_integrity_and_caselog.py", "test_hash_file_matches_hashlib"],
+      ["test_integrity_and_caselog.py", "test_sidecars_match_mismatch_and_formats"]
+    ]
+  },
+  "AC-03-S": {
+    "checks": ["V13", "V20"],
+    "tests": [
+      ["test_hostile_input.py", null],
+      ["test_hostile_files.py", null],
+      ["test_hostile_kernel.py", null],
+      ["test_hostile_open_items.py", null],
+      ["test_lime.py", "test_truncated_data_strict_and_lenient"],
+      ["test_lime.py", "test_overlapping_ranges_are_refused_as_the_elf_reader_does"],
+      ["test_profile_fallback.py", "test_damaged_kallsyms_markers_are_refused_by_name"]
+    ]
+  },
+  "AC-04-S": {
+    "checks": ["V03", "V04", "V15"],
+    "tests": [
+      ["test_scanner.py", "test_ascii_hit_address_offset_and_value"],
+      ["test_scanner.py", "test_utf16_hit_maps_back_to_the_image"],
+      ["test_scanner.py", "test_hits_in_different_ranges_report_the_right_range"]
+    ]
+  },
+  "AC-05-S1": {
+    "checks": ["V01", "V03", "V04", "V06", "V07", "V08", "V09", "V15", "V16"],
+    "tests": [
+      ["test_synth_score_report.py", "test_score_perfect_on_the_fixture"],
+      ["test_synth_score_report.py", "test_score_detects_a_leaked_decoy"],
+      ["test_sms_pdu.py", "test_random_bytes_give_no_candidates"]
+    ]
+  },
+  "AC-05-S2": {
+    "checks": ["V19"],
+    "tests": [
+      ["test_corpus.py", null],
+      ["test_accuracy.py", null]
+    ]
+  },
+  "AC-06-S": {
+    "checks": ["V05", "V18"],
+    "tests": [
+      ["test_scanner.py", "test_strings_across_chunk_edges_are_found_once"],
+      ["test_synth_score_report.py", "test_fixture_is_deterministic"],
+      ["test_sms_pdu.py", "test_sms_fixture_is_deterministic"],
+      ["test_corpus.py", "test_the_corpus_is_the_same_for_the_same_seed"],
+      ["test_same_output.py", null]
+    ]
+  },
+  "AC-07-S": {
+    "checks": ["V16"],
+    "tests": [
+      ["test_sms_pdu.py", "test_decode_with_service_centre_information"],
+      ["test_sms_pdu.py", "test_strict_checks_reject_malformed_pdus"],
+      ["test_report_sms_threads.py", "test_no_relation_claim_in_the_sms_panel"],
+      ["test_report_sms_threads.py", "test_date_sent_of_a_received_row_is_the_service_centre_time_stamp"]
+    ]
+  },
+  "AC-08-S1": {
+    "checks": ["V10", "V11"],
+    "tests": [
+      ["test_quality_and_carve.py", "test_quality_clean_versus_decayed"],
+      ["test_capture_trust.py", "test_a_consistent_capture_has_no_disagreement_and_no_mark"],
+      ["test_capture_trust.py", "test_each_planted_disagreement_is_found_and_nothing_else"],
+      ["test_capture_trust.py", "test_a_mark_sits_beside_a_result_and_changes_nothing_else"]
+    ]
+  },
+  "AC-08-S2": {
+    "checks": ["V21"],
+    "tests": [
+      ["test_measuring.py", "test_the_second_pass_counts_exactly_the_planted_changed_pages"],
+      ["test_measuring.py", "test_a_flipped_byte_in_the_image_is_caught_at_the_right_chunk"]
+    ]
+  },
+  "AC-09-S": {
+    "checks": [],
+    "tests": [
+      ["test_memory_views.py", "test_group_sizes_equal_the_planted_page_uses"],
+      ["test_memory_views.py", "test_a_clean_run_without_a_ram_map_says_the_owners_are_not_known"],
+      ["test_capture_trust.py", "test_figures_that_were_not_read_are_not_read_not_agree"],
+      ["test_kernel_hooktables.py", "test_a_cycle_in_an_lsm_list_is_unknown_for_that_list_not_none_found"],
+      ["test_kernel_modcheck.py", "test_unlistable_areas_or_modules_are_unknown"],
+      ["test_run_status.py", "test_each_limit_becomes_one_sentence"]
+    ]
+  },
+  "AC-10-S": {
+    "checks": [],
+    "tests": [
+      ["test_kernel_readiness.py", "test_a_missing_required_symbol_is_named_with_its_consequence"],
+      ["test_kernel_readiness.py", "test_unreadable_inputs_are_refused_with_a_reason"],
+      ["test_profile_fallback.py", "test_a_wrong_build_clean_kernel_is_refused_by_name"],
+      ["test_kernel.py", "test_synthetic_arm64_profile_refuses_files_that_do_not_match_the_image"],
+      ["test_kernel_arch32.py", "test_a_detected_32_bit_kernel_is_not_walked_until_its_configuration_names_a_walk"],
+      ["test_kernel_hooktables.py", "test_a_profile_without_symbols_is_unknown_and_does_not_raise"]
+    ]
+  },
+  "AC-11-S1": {
+    "checks": [],
+    "tests": [
+      ["test_kernel_textcmp.py", "test_identical_text_gives_none_found"],
+      ["test_kernel_textcmp.py", "test_an_apatch_shaped_hook_at_a_function_start_is_a_possible_inline_hook"],
+      ["test_kernel_textcmp.py", "test_an_unrelocated_differing_word_is_not_explained"],
+      ["test_kernel_hooktables.py", "test_a_clean_kernel_is_none_found_in_every_part"],
+      ["test_kernel_hooktables.py", "test_an_lsm_hook_pointing_into_unexplained_memory_is_an_indicator"],
+      ["test_kernel_modcheck.py", "test_modules_that_match_their_areas_give_none_found"],
+      ["test_kernel_modcheck.py", "test_a_module_area_that_starts_at_no_module_is_an_indicator"],
+      ["test_kernel_pidtable.py", "test_a_hidden_task_outside_the_unwalked_group_is_still_an_indicator"]
+    ]
+  },
+  "AC-11-S2": {
+    "checks": ["V23"],
+    "tests": [
+      ["test_kernel_pageperms.py", null]
+    ]
+  },
+  "AC-12-S": {
+    "checks": [],
+    "tests": [
+      ["test_report_owners.py", "test_owner_counts_and_cell_name_the_most_common_owners_first"],
+      ["test_report_owners.py", "test_every_finder_gets_owners_and_the_report_adds_them_up"],
+      ["test_report_owners.py", "test_without_a_ram_map_the_report_says_owners_are_not_known"],
+      ["test_memory_views.py", "test_owner_group_wording_follows_the_kernel_records_only"],
+      ["test_memory_views.py", "test_candidates_are_counted_in_the_group_whose_page_holds_them"],
+      ["test_indicator_match.py", "test_no_association_by_proximity_each_hit_is_its_own_record"]
+    ]
+  },
+  "AC-13-S1": {
+    "checks": [],
+    "tests": [
+      ["test_integrity_and_caselog.py", "test_case_log_chain_and_tamper_detection"],
+      ["test_cli.py", "test_version_names_the_tool_and_the_installed_commit"],
+      ["test_cli.py", "test_a_source_checkout_records_its_commit_from_dot_git"]
+    ]
+  },
+  "AC-13-S2": {
+    "checks": ["V21"],
+    "tests": [
+      ["test_measuring.py", "test_a_changed_line_fails_the_chain"],
+      ["test_measuring.py", "test_a_changed_line_with_the_chain_rebuilt_still_fails_the_keyed_hash"],
+      ["test_measuring.py", "test_a_stream_that_stops_early_leaves_a_prefix_that_verifies"],
+      ["test_measuring.py", "test_a_log_whose_keyed_hash_was_removed_is_a_problem_when_the_key_is_given"],
+      ["test_measuring.py", "test_a_log_whose_closing_entry_was_dropped_is_a_problem_when_the_key_is_given"]
+    ]
+  },
+  "AC-14-S1": {
+    "checks": [],
+    "tests": [
+      ["test_fetchref.py", "test_no_analysis_module_imports_the_fetch_code"],
+      ["test_fetchref.py", "test_ram_map_makes_no_network_call_and_does_not_load_the_fetch_code"],
+      ["test_fetchref.py", "test_clean_kernel_makes_no_network_call_and_does_not_load_the_fetch_code"]
+    ]
+  },
+  "AC-14-S2": {
+    "checks": [],
+    "tests": []
+  },
+  "AC-15-S": {
+    "checks": [],
+    "tests": [
+      ["test_hostguard.py", "test_identity_with_qemu_or_an_emulator_build_is_an_emulator"],
+      ["test_hostguard.py", "test_identity_of_a_phone_is_a_phone_and_no_identity_is_unknown"],
+      ["test_hostguard.py", "test_an_unknown_capture_gets_a_warning_that_nothing_was_hidden"]
+    ]
+  },
+  "AC-16-S": {
+    "checks": [],
+    "tests": [
+      ["test_cli.py", "test_a_folder_that_already_holds_files_is_refused_and_so_is_overwrite"],
+      ["test_runreport.py", "test_the_run_folder_is_never_changed_and_never_overwritten"],
+      ["test_integrity_and_caselog.py", "test_save_sidecars_writes_missing_and_never_overwrites"]
+    ]
+  },
+  "AC-17-S": {
+    "checks": [],
+    "tests": [
+      ["test_reverse_handover.py", "test_a_ghidra_handover_copies_the_elf_read_only_and_records_the_command_without_my_paths"],
+      ["test_reverse_handover.py", "test_a_started_job_records_how_it_ended_and_hashes_what_the_program_wrote"],
+      ["test_reverse_handover.py", "test_a_program_changed_after_preparing_is_refused"],
+      ["test_reverse_handover.py", "test_a_job_whose_recorded_arguments_were_edited_is_refused"]
+    ]
+  },
+  "AC-18-S": {
+    "checks": ["V22"],
+    "tests": [
+      ["test_measuring.py", "test_the_footprint_of_a_ram_map_with_a_planted_acquirer_equals_the_planted_counts"]
+    ]
+  }
+}

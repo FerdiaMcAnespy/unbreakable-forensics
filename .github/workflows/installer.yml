@@ -1,0 +1,167 @@
+name: windows installer
+
+# Builds the Windows setup wizard and tests it on a clean runner: install
+# silently, run the installed command line and window module, make the
+# synthetic SMS image and check its hash, check that the installed Rust viewer
+# reads a bundle the installed tool made from it, then uninstall and check that
+# the install folder is gone. The setup file is kept as an artefact.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    name: build and test the setup wizard
+    # GitHub's own machines. Skipped while the repository variable UF_HOSTED is "off"
+    # (set when the account's Actions minutes have run out).
+    if: vars.UF_HOSTED != 'off'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the wheel
+        shell: pwsh
+        run: |
+          python -m pip wheel . --no-deps --wheel-dir wheelhouse
+          $wheel = Get-ChildItem wheelhouse\unbreakableforensics-*.whl | Select-Object -First 1
+          python -c "import sys, zipfile; names = zipfile.ZipFile(sys.argv[1]).namelist(); missing = [n for n in ('unbreakableforensics/gui/assets/run-a-64.png', 'unbreakableforensics/gui/assets/guardian-64.png') if n not in names]; sys.exit('missing from the wheel: ' + ', '.join(missing) if missing else 0)" $wheel.FullName
+          "WHEEL=$($wheel.FullName)" >> $env:GITHUB_ENV
+      - name: Build the Rust evidence viewer (viewer/)
+        shell: pwsh
+        working-directory: viewer
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          cargo build --release --locked
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exe = Get-Item target\release\ufviewer.exe
+          "VIEWER=$($exe.FullName)" >> $env:GITHUB_ENV
+      - name: Find Inno Setup (install it with Chocolatey if the image lacks it)
+        shell: pwsh
+        run: |
+          $iscc = Get-Command iscc.exe -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            $default = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+            if (-not (Test-Path $default)) { choco install innosetup -y --no-progress }
+            $iscc = Get-Item $default
+            "ISCC=$($iscc.FullName)" >> $env:GITHUB_ENV
+          } else {
+            "ISCC=$($iscc.Source)" >> $env:GITHUB_ENV
+          }
+      - name: Fetch the LEMON v2.0 collectors (GPL-2.0) and check their hashes
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "lemon"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $want = @{
+            "lemon.core.aarch64" = "312611d9702efb46263d38b623b5f0354d68446e7031c7f3f0e2a08170314963"
+            "lemon.core.x86_64" = "33ef9aab1e4105afd25e3ac6a74c754a7bd9fe3743714f03600434b92213e5c1"
+            "lemon.nocoreuni.aarch64" = "52da287b76667b02fd0ea38b950bbf81784376ad930661fa499c45e767d624b4"
+            "lemon.nocoreuni.x86_64" = "620c9965c9cfcc724843eb91532954bed89924c0255b50dd3dd9cf1ded5d1dbc"
+          }
+          $lines = @()
+          foreach ($name in ($want.Keys | Sort-Object)) {
+            $out = Join-Path $dir $name
+            Invoke-WebRequest "https://github.com/eurecom-s3/lemon/releases/download/v2.0/$name" -OutFile $out
+            $got = (Get-FileHash $out -Algorithm SHA256).Hash.ToLower()
+            if ($got -ne $want[$name]) { throw "$name has SHA-256 $got, not $($want[$name])" }
+            $lines += "$($want[$name])  $name"
+          }
+          Invoke-WebRequest "https://raw.githubusercontent.com/eurecom-s3/lemon/v2.0/LICENSE" -OutFile (Join-Path $dir "LEMON-LICENSE.txt")
+          Invoke-WebRequest "https://github.com/eurecom-s3/lemon/archive/refs/tags/v2.0.zip" -OutFile (Join-Path $dir "lemon-v2.0-source.zip")
+          $readme = @(
+            "LEMON v2.0 by EURECOM S3 (https://github.com/eurecom-s3/lemon), a separate program.",
+            "It is licensed under the GNU General Public License version 2 (LEMON-LICENSE.txt).",
+            "Its source code for this release is in lemon-v2.0-source.zip, also at",
+            "https://github.com/eurecom-s3/lemon/releases/tag/v2.0",
+            "The files here are unchanged release files. SHA-256:"
+          ) + $lines
+          Set-Content -Path (Join-Path $dir "README.txt") -Value $readme -Encoding ascii
+          "LEMONDIR=$dir" >> $env:GITHUB_ENV
+      - name: Build the setup wizard
+        shell: pwsh
+        run: |
+          $commit = "${{ github.sha }}".Substring(0, 7)
+          & $env:ISCC /Q "/DWheelFile=$env:WHEEL" "/DAppCommit=$commit" "/DLemonDir=$env:LEMONDIR" "/DViewerExe=$env:VIEWER" installer\windows\unbreakableforensics.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem dist\UnbreakableForensics-Setup-*.exe | Format-Table Name, Length
+      - name: Install silently and test the installed copy
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\UnbreakableForensics-Setup-*.exe | Select-Object -First 1
+          $target = Join-Path $env:RUNNER_TEMP "uf install"
+          $p = Start-Process $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$target`"", "/LOG=`"$env:RUNNER_TEMP\setup-log.txt`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\setup-log.txt"; exit $p.ExitCode }
+          Get-Content "$target\install-log.txt"
+          if (-not (Test-Path "$target\build-info.txt")) { throw "the runtime was not set up (no build-info.txt)" }
+          Get-Content "$target\build-info.txt"
+          if (-not (Test-Path "$target\runtime\Scripts\unbreakableforensics-gui.exe")) { throw "the window's launcher is missing" }
+          $built = ((Get-Content "$target\build-info.txt") | Where-Object { $_ -like "commit *" }) -replace "^commit ", ""
+          $expected = "Unbreakable Forensics (unbreakableforensics) 6.1.2, commit $built"
+          $version = & "$target\runtime\Scripts\unbreakableforensics.exe" --version
+          if ($version -ne $expected) { throw "unexpected version: $version (expected $expected)" }
+          $gui = & "$target\runtime\Scripts\python.exe" -m unbreakableforensics.gui --version
+          if ($gui -ne $expected) { throw "unexpected window version: $gui (expected $expected)" }
+          & "$target\runtime\Scripts\python.exe" -c "import tkinter; from unbreakableforensics.gui import art; r = tkinter.Tk(); r.withdraw(); p = art.load_pictures(r); assert p and p['run-a-64'].height() == 64, 'pictures did not load'; print('pictures loaded:', len(p))"
+          if ($LASTEXITCODE -ne 0) { throw "the installed window could not load its pictures" }
+          foreach ($name in "lemon.core.aarch64", "lemon.core.x86_64", "lemon.nocoreuni.aarch64", "lemon.nocoreuni.x86_64", "LEMON-LICENSE.txt", "lemon-v2.0-source.zip", "README.txt") {
+            if (-not (Test-Path "$target\lemon\$name")) { throw "the installed lemon folder has no $name" }
+          }
+          & "$target\runtime\Scripts\unbreakableforensics.exe" lemon-files
+          if ($LASTEXITCODE -ne 0) { throw "the installed LEMON files did not match their hashes" }
+          $found = & "$target\runtime\Scripts\python.exe" -c "from unbreakableforensics import lemon_bundle; print(lemon_bundle.default_for('aarch64').name)"
+          if ($found -ne "lemon.core.aarch64") { throw "the window would not pick the included LEMON: $found" }
+          $image = Join-Path $env:RUNNER_TEMP "synthetic sms.lime"
+          & "$target\runtime\Scripts\unbreakableforensics.exe" synth --sms $image
+          $hash = (Get-FileHash $image -Algorithm SHA256).Hash
+          if ($hash -ne "BFD7CAAA769CCDA9E57BE4F7FFEF9DA261B3D429308F0B224333523C9A204FC0") { throw "unexpected hash: $hash" }
+          $viewer = "$target\viewer\ufviewer.exe"
+          if (-not (Test-Path $viewer)) { throw "the viewer was not installed" }
+          $out = Join-Path $env:RUNNER_TEMP "viewer-out.txt"
+          $p = Start-Process $viewer -ArgumentList "--version" -RedirectStandardOutput $out -Wait -PassThru -NoNewWindow
+          $vv = (Get-Content $out -Raw).Trim()
+          if ($p.ExitCode -ne 0 -or $vv -ne "ufviewer 6.1.2") { throw "unexpected viewer version: $vv (exit $($p.ExitCode))" }
+          $run = Join-Path $env:RUNNER_TEMP "viewer run"
+          & "$target\runtime\Scripts\unbreakableforensics.exe" sms $image --out "$run\02-sms" --quiet
+          if ($LASTEXITCODE -ne 0) { throw "sms on the synthetic image failed" }
+          & "$target\runtime\Scripts\unbreakableforensics.exe" bundle $run --out "$run\viewer"
+          if ($LASTEXITCODE -ne 0) { throw "bundle failed" }
+          $p = Start-Process $viewer -ArgumentList "--check", "`"$run\viewer\viewer.sqlite`"", "`"$image`"" -RedirectStandardOutput $out -Wait -PassThru -NoNewWindow
+          Get-Content $out
+          if ($p.ExitCode -ne 0) { throw "the installed viewer's check failed (exit $($p.ExitCode))" }
+          if (-not (Select-String -Path $out -Pattern "^findings: 5$" -Quiet)) { throw "the installed viewer did not read the 5 SMS findings" }
+          if (-not (Select-String -Path $out -Pattern "matches the bundle$" -Quiet)) { throw "the installed viewer did not match the image hash" }
+          $p = Start-Process $viewer -ArgumentList "--where-main" -RedirectStandardOutput $out -Wait -PassThru -NoNewWindow
+          $main = (Get-Content $out -Raw).Trim()
+          if ($p.ExitCode -ne 0 -or $main -ne "$target\runtime\Scripts\unbreakableforensics-gui.exe") { throw "the installed viewer would not find the main program: $main" }
+          $back = & "$target\runtime\Scripts\python.exe" -c "from unbreakableforensics.gui import viewer_link; print(viewer_link.find_viewer())"
+          if ($back -ne $viewer) { throw "the installed window would not find the viewer: $back" }
+          "the viewer finds $main; the window finds $back"
+          "installed copy OK: $version, $vv, synthetic image hash matches"
+          "TARGET=$target" >> $env:GITHUB_ENV
+      - name: Uninstall silently and check the folder is gone
+        shell: pwsh
+        run: |
+          $p = Start-Process "$env:TARGET\unins000.exe" -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+          for ($i = 0; $i -lt 30 -and (Test-Path $env:TARGET); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path $env:TARGET) { Get-ChildItem -Recurse $env:TARGET | Select-Object -First 20; throw "the install folder was left behind" }
+          "uninstalled cleanly"
+      - name: Publish the setup wizard's SHA-256 (the updater checks it before running the file)
+        run: python installer/windows/write_sha256sums.py dist
+      - name: Keep the setup wizard
+        uses: actions/upload-artifact@v7
+        with:
+          name: UnbreakableForensics-Setup
+          path: |
+            dist/UnbreakableForensics-Setup-*.exe
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 3

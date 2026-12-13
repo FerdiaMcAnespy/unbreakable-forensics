@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="900" viewBox="0 0 1200 900" aria-label="How Unbreakable Forensics 6.1 works, in eleven steps: capture with LEMON or LiME on a rooted phone or an emulator, or an image from another tool; hash and survey; kernel rebuild; page accounting; processes, regions and modules; kernel self-checks; compressed memory; Java objects; messaging apps; traces; then the report and the viewer.">
+  <title>How Unbreakable Forensics works (6.1)</title>
+  <style>
+    text { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; fill: #F3EFE7; }
+    .h, .t { font-family: "Bahnschrift", "DIN Condensed", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", Arial, sans-serif; font-stretch: condensed; }
+    .h { font-size: 32px; font-weight: 700; letter-spacing: 0.01em; }
+    .sub { font-size: 15px; fill: #CFC9BE; }
+    .t { font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
+    .s { font-size: 13.5px; fill: #CFC9BE; }
+    .lg { font-size: 13.5px; fill: #F3EFE7; }
+    .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+    .n { font-size: 14px; font-weight: 700; fill: #FFFFFF; }
+    .card { fill: #121211; stroke: #2E2B27; stroke-width: 1; }
+    .arrow { stroke: #F3EFE7; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ico { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#F3EFE7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <symbol id="i-root" viewBox="0 0 12 12"><rect class="ico" x="2" y="5.5" width="8" height="5.5" rx="1"/><path class="ico" d="M4,5.5 V3.8 a2,2 0 0 1 4,0 V5.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 12 12"><rect class="ico" x="1.5" y="1.5" width="9" height="9" rx="1"/><path class="ico" d="M1.5,5 H10.5 M1.5,8 H10.5"/></symbol>
+    <symbol id="i-kernel" viewBox="0 0 12 12"><rect class="ico" x="3" y="3" width="6" height="6" rx="0.8"/><path class="ico" d="M5,0.8 V3 M7,0.8 V3 M5,9 V11.2 M7,9 V11.2 M0.8,5 H3 M0.8,7 H3 M9,5 H11.2 M9,7 H11.2"/></symbol>
+    <symbol id="i-result" viewBox="0 0 12 12"><path class="ico" d="M2,6.5 L5,9.5 L10.5,2.5"/></symbol>
+  </defs>
+  <rect x="0" y="0" width="1200" height="900" fill="#050505"/>
+  <rect x="30" y="24" width="6" height="26" fill="#E0162B"/>
+  <text class="h" x="48" y="48">How Unbreakable Forensics works (version 6.1)</text>
+  <text class="sub" x="30" y="76">A copy of a phone's memory goes in. Findings to investigate come out, each with its exact place. Nothing is ever written to the image.</text>
+  <svg x="1128" y="16" width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><circle cx='32' cy='57.4' r='4.2' fill='none' stroke='#050505' stroke-width='6'/><circle cx='32' cy='57.4' r='4.2' fill='none' stroke='#F1EBE0' stroke-width='2'/><path d='M15,24 C6,22 1,13 2,1 C6,9 13,12 23,13 Z' fill='#F1EBE0' stroke='#050505' stroke-width='2' stroke-linejoin='round'/><path d='M15,24 C6,22 1,13 2,1 C6,9 13,12 23,13 Z' fill='#B5AD9F' stroke='#050505' stroke-width='2' stroke-linejoin='round' transform='translate(64,0) scale(-1,1)'/><path d='M14,26 L4,29 L15,33 Z' fill='#F1EBE0' stroke='#050505' stroke-width='2' stroke-linejoin='round'/><path d='M14,26 L4,29 L15,33 Z' fill='#B5AD9F' stroke='#050505' stroke-width='2' stroke-linejoin='round' transform='translate(64,0) scale(-1,1)'/><path d='M20,14 L44,14 L51,25 L46,41 L42,55 L22,55 L18,41 L13,25 Z' fill='#F1EBE0' stroke='#050505' stroke-width='2' stroke-linejoin='round'/><path d='M32,14 L44,14 L51,25 L46,41 L42,55 L32,55 Z' fill='#B5AD9F'/><path d='M19.4,45 L32,45 L32,55 L22,55 Z' fill='#D8D0C1'/><path d='M32,45 L44.6,45 L42,55 L32,55 Z' fill='#9B9486'/><path d='M20,14 L44,14 L51,25 L46,41 L42,55 L22,55 L18,41 L13,25 Z' fill='none' stroke='#050505' stroke-width='2' stroke-linejoin='round'/><ellipse cx='27' cy='49.6' rx='1.5' ry='2.1' fill='#050505'/><ellipse cx='37' cy='49.6' rx='1.5' ry='2.1' fill='#050505'/><path d='M19.5,31 L30,32.6 L29.6,35.4 L21,35 Z' fill='#050505'/><path d='M48,38.5 L58,50' stroke='#050505' stroke-width='8.4' stroke-linecap='round'/><path d='M48,38.5 L58,50' stroke='#F1EBE0' stroke-width='4.4' stroke-linecap='round'/><circle cx='42' cy='32.5' r='8.4' fill='#101010' stroke='#050505' stroke-width='7'/><path d='M36,32.5 Q42,27.6 48,32.5 Q42,37.4 36,32.5 Z' fill='#F1EBE0'/><circle cx='42' cy='32.5' r='2.2' fill='#050505'/><circle cx='42' cy='32.5' r='8.4' fill='none' stroke='#F1EBE0' stroke-width='3'/></svg>
+  <rect class="card" x="30" y="96" width="270" height="180" rx="14"/>
+  <path d="M46,97 H94" stroke="#E69F00" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="60" cy="122" r="14" fill="#E0162B"/><text class="n" x="60" y="127" text-anchor="middle">1</text>
+  <text class="t" x="82" y="129">Capture</text>
+  <rect x="46" y="140" width="105" height="20" rx="10" fill="#E69F00" fill-opacity="0.12" stroke="#E69F00" stroke-width="1"/>
+  <use href="#i-root" x="54" y="144" width="12" height="12" style="stroke: #E69F00"/>
+  <text class="tag" x="71" y="154" style="fill: #E69F00">needs root</text>
+  <text class="s" x="46" y="182">LEMON: the tool starts it over USB (adb).</text>
+  <text class="s" x="46" y="201">LiME: a kernel module loaded by hand.</text>
+  <text class="s" x="46" y="220">Only on a rooted phone or an emulator.</text>
+  <text class="s" x="46" y="239">Or bring an image made by another</text>
+  <text class="s" x="46" y="258">tool: raw, ELF core, AVML and others.</text>
+  <rect class="card" x="323" y="96" width="270" height="180" rx="14"/>
+  <path d="M339,97 H387" stroke="#56B4E9" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="353" cy="122" r="14" fill="#E0162B"/><text class="n" x="353" y="127" text-anchor="middle">2</text>
+  <text class="t" x="375" y="129">Hash and survey</text>
+  <rect x="339" y="140" width="98" height="20" rx="10" fill="#56B4E9" fill-opacity="0.12" stroke="#56B4E9" stroke-width="1"/>
+  <use href="#i-image" x="347" y="144" width="12" height="12" style="stroke: #56B4E9"/>
+  <text class="tag" x="364" y="154" style="fill: #56B4E9">any image</text>
+  <text class="s" x="339" y="182">The image is opened read-only.</text>
+  <text class="s" x="339" y="201">Its SHA-256 is taken before and after</text>
+  <text class="s" x="339" y="220">every step. A changed image stops</text>
+  <text class="s" x="339" y="239">the run. Then every 4 KiB page is</text>
+  <text class="s" x="339" y="258">sorted: empty, text, compressed, other.</text>
+  <rect class="card" x="616" y="96" width="270" height="180" rx="14"/>
+  <path d="M632,97 H680" stroke="#3DC9A0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="646" cy="122" r="14" fill="#E0162B"/><text class="n" x="646" y="127" text-anchor="middle">3</text>
+  <text class="t" x="668" y="129">Kernel rebuild</text>
+  <rect x="632" y="140" width="148" height="20" rx="10" fill="#3DC9A0" fill-opacity="0.12" stroke="#3DC9A0" stroke-width="1"/>
+  <use href="#i-kernel" x="640" y="144" width="12" height="12" style="stroke: #3DC9A0"/>
+  <text class="tag" x="657" y="154" style="fill: #3DC9A0">needs the kernel</text>
+  <text class="s" x="632" y="182">The kernel's own map of its types</text>
+  <text class="s" x="632" y="201">(BTF) and names (kallsyms) is found</text>
+  <text class="s" x="632" y="220">inside the image. Five checks must</text>
+  <text class="s" x="632" y="239">pass. A kernel the tool cannot read</text>
+  <text class="s" x="632" y="258">is refused by name.</text>
+  <rect class="card" x="909" y="96" width="270" height="180" rx="14"/>
+  <path d="M925,97 H973" stroke="#3DC9A0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="939" cy="122" r="14" fill="#E0162B"/><text class="n" x="939" y="127" text-anchor="middle">4</text>
+  <text class="t" x="961" y="129">Page accounting</text>
+  <rect x="925" y="140" width="148" height="20" rx="10" fill="#3DC9A0" fill-opacity="0.12" stroke="#3DC9A0" stroke-width="1"/>
+  <use href="#i-kernel" x="933" y="144" width="12" height="12" style="stroke: #3DC9A0"/>
+  <text class="tag" x="950" y="154" style="fill: #3DC9A0">needs the kernel</text>
+  <text class="s" x="925" y="182">Every page is matched to the kernel's</text>
+  <text class="s" x="925" y="201">own records: free, file cache, a</text>
+  <text class="s" x="925" y="220">process, or the kernel itself.</text>
+  <text class="s" x="925" y="239">A page the records do not explain</text>
+  <text class="s" x="925" y="258">is reported as "not explained".</text>
+  <rect class="card" x="30" y="316" width="270" height="180" rx="14"/>
+  <path d="M46,317 H94" stroke="#3DC9A0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="60" cy="342" r="14" fill="#E0162B"/><text class="n" x="60" y="347" text-anchor="middle">5</text>
+  <text class="t" x="82" y="349">Processes and modules</text>
+  <rect x="46" y="360" width="148" height="20" rx="10" fill="#3DC9A0" fill-opacity="0.12" stroke="#3DC9A0" stroke-width="1"/>
+  <use href="#i-kernel" x="54" y="364" width="12" height="12" style="stroke: #3DC9A0"/>
+  <text class="tag" x="71" y="374" style="fill: #3DC9A0">needs the kernel</text>
+  <text class="s" x="46" y="402">The process list is walked both ways</text>
+  <text class="s" x="46" y="421">and checked against the PID table.</text>
+  <text class="s" x="46" y="440">Each process's memory regions,</text>
+  <text class="s" x="46" y="459">threads and open files, and the</text>
+  <text class="s" x="46" y="478">loaded kernel modules, are rebuilt.</text>
+  <rect class="card" x="323" y="316" width="270" height="180" rx="14"/>
+  <path d="M339,317 H387" stroke="#3DC9A0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="353" cy="342" r="14" fill="#E0162B"/><text class="n" x="353" y="347" text-anchor="middle">6</text>
+  <text class="t" x="375" y="349">Kernel self-checks</text>
+  <rect x="339" y="360" width="148" height="20" rx="10" fill="#3DC9A0" fill-opacity="0.12" stroke="#3DC9A0" stroke-width="1"/>
+  <use href="#i-kernel" x="347" y="364" width="12" height="12" style="stroke: #3DC9A0"/>
+  <text class="tag" x="364" y="374" style="fill: #3DC9A0">needs the kernel</text>
+  <text class="s" x="339" y="402">Do the kernel's records agree with</text>
+  <text class="s" x="339" y="421">each other? System call table, hook</text>
+  <text class="s" x="339" y="440">tables, page permissions, hidden</text>
+  <text class="s" x="339" y="459">processes. Its code is compared word</text>
+  <text class="s" x="339" y="478">by word with a clean copy.</text>
+  <rect class="card" x="616" y="316" width="270" height="180" rx="14"/>
+  <path d="M632,317 H680" stroke="#56B4E9" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="646" cy="342" r="14" fill="#E0162B"/><text class="n" x="646" y="347" text-anchor="middle">7</text>
+  <text class="t" x="668" y="349">Compressed memory</text>
+  <rect x="632" y="360" width="98" height="20" rx="10" fill="#56B4E9" fill-opacity="0.12" stroke="#56B4E9" stroke-width="1"/>
+  <use href="#i-image" x="640" y="364" width="12" height="12" style="stroke: #56B4E9"/>
+  <text class="tag" x="657" y="374" style="fill: #56B4E9">any image</text>
+  <text class="s" x="632" y="402">Android squeezes idle pages into</text>
+  <text class="s" x="632" y="421">compressed memory (zram). Each page</text>
+  <text class="s" x="632" y="440">is decoded into a separate side file,</text>
+  <text class="s" x="632" y="459">so the searches read it too. With the</text>
+  <text class="s" x="632" y="478">kernel, each page's owner is named.</text>
+  <rect class="card" x="909" y="316" width="270" height="180" rx="14"/>
+  <path d="M925,317 H973" stroke="#3DC9A0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="939" cy="342" r="14" fill="#E0162B"/><text class="n" x="939" y="347" text-anchor="middle">8</text>
+  <text class="t" x="961" y="349">Java objects</text>
+  <rect x="925" y="360" width="148" height="20" rx="10" fill="#3DC9A0" fill-opacity="0.12" stroke="#3DC9A0" stroke-width="1"/>
+  <use href="#i-kernel" x="933" y="364" width="12" height="12" style="stroke: #3DC9A0"/>
+  <text class="tag" x="950" y="374" style="fill: #3DC9A0">needs the kernel</text>
+  <text class="s" x="925" y="402">App objects are read through each</text>
+  <text class="s" x="925" y="421">process's own page tables.</text>
+  <text class="s" x="925" y="440">Clipboard, notifications and the</text>
+  <text class="s" x="925" y="459">keyboard's text. Each string is</text>
+  <text class="s" x="925" y="478">checked against its stored hash.</text>
+  <rect class="card" x="30" y="536" width="270" height="180" rx="14"/>
+  <path d="M46,537 H94" stroke="#3DC9A0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="60" cy="562" r="14" fill="#E0162B"/><text class="n" x="60" y="567" text-anchor="middle">9</text>
+  <text class="t" x="82" y="569">Messaging apps</text>
+  <rect x="46" y="580" width="148" height="20" rx="10" fill="#3DC9A0" fill-opacity="0.12" stroke="#3DC9A0" stroke-width="1"/>
+  <use href="#i-kernel" x="54" y="584" width="12" height="12" style="stroke: #3DC9A0"/>
+  <text class="tag" x="71" y="594" style="fill: #3DC9A0">needs the kernel</text>
+  <text class="s" x="46" y="622">Messages by app: WhatsApp, Telegram,</text>
+  <text class="s" x="46" y="641">Signal, Google Messages and others,</text>
+  <text class="s" x="46" y="660">from notifications, database rows</text>
+  <text class="s" x="46" y="679">and objects. The sender is only</text>
+  <text class="s" x="46" y="698">what the app named.</text>
+  <rect class="card" x="323" y="536" width="270" height="180" rx="14"/>
+  <path d="M339,537 H387" stroke="#56B4E9" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="353" cy="562" r="14" fill="#E0162B"/><text class="n" x="353" y="567" text-anchor="middle">10</text>
+  <text class="t" x="375" y="569">Traces</text>
+  <rect x="339" y="580" width="98" height="20" rx="10" fill="#56B4E9" fill-opacity="0.12" stroke="#56B4E9" stroke-width="1"/>
+  <use href="#i-image" x="347" y="584" width="12" height="12" style="stroke: #56B4E9"/>
+  <text class="tag" x="364" y="594" style="fill: #56B4E9">any image</text>
+  <text class="s" x="339" y="622">Finders for SMS, Wi-Fi, Bluetooth,</text>
+  <text class="s" x="339" y="641">cell towers, keyboard, location,</text>
+  <text class="s" x="339" y="660">searches, pictures and email.</text>
+  <text class="s" x="339" y="679">Each is a candidate with its exact</text>
+  <text class="s" x="339" y="698">address, not proof of an event.</text>
+  <rect class="card" x="616" y="536" width="563" height="180" rx="14"/>
+  <path d="M632,537 H680" stroke="#B5AD9F" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="646" cy="562" r="14" fill="#E0162B"/><text class="n" x="646" y="567" text-anchor="middle">11</text>
+  <text class="t" x="668" y="569">Report and viewer</text>
+  <rect x="632" y="580" width="84" height="20" rx="10" fill="#B5AD9F" fill-opacity="0.12" stroke="#B5AD9F" stroke-width="1"/>
+  <use href="#i-result" x="640" y="584" width="12" height="12" style="stroke: #B5AD9F"/>
+  <text class="tag" x="657" y="594" style="fill: #B5AD9F">results</text>
+  <text class="s" x="632" y="622">The run report opens with "Read this first": what limits this run.</text>
+  <text class="s" x="632" y="641">The bundle for the viewer carries its own hash.</text>
+  <text class="s" x="632" y="660">The dark viewer goes from any finding to its raw bytes.</text>
+  <text class="s" x="632" y="679">One code object at a time can be handed to Ghidra or JADX.</text>
+  <path class="arrow" d="M300,186 L321,186" marker-end="url(#ah)"/>
+  <path class="arrow" d="M593,186 L614,186" marker-end="url(#ah)"/>
+  <path class="arrow" d="M886,186 L907,186" marker-end="url(#ah)"/>
+  <path class="arrow" d="M1044,276 L1044,296 L165,296 L165,314" marker-end="url(#ah)"/>
+  <path class="arrow" d="M300,406 L321,406" marker-end="url(#ah)"/>
+  <path class="arrow" d="M593,406 L614,406" marker-end="url(#ah)"/>
+  <path class="arrow" d="M886,406 L907,406" marker-end="url(#ah)"/>
+  <path class="arrow" d="M1044,496 L1044,516 L165,516 L165,534" marker-end="url(#ah)"/>
+  <path class="arrow" d="M300,626 L321,626" marker-end="url(#ah)"/>
+  <path class="arrow" d="M593,626 L614,626" marker-end="url(#ah)"/>
+  <rect x="20" y="756" width="1160" height="124" rx="14" fill="#0D0D0C" stroke="#2E2B27" stroke-width="1"/>
+  <rect x="40" y="772" width="30" height="20" rx="10" fill="#E69F00" fill-opacity="0.12" stroke="#E69F00" stroke-width="1"/>
+  <use href="#i-root" x="49" y="776" width="12" height="12" style="stroke: #E69F00"/>
+  <text class="lg" x="80" y="787">Needs root on the phone, or an emulator</text>
+  <rect x="389" y="772" width="30" height="20" rx="10" fill="#56B4E9" fill-opacity="0.12" stroke="#56B4E9" stroke-width="1"/>
+  <use href="#i-image" x="398" y="776" width="12" height="12" style="stroke: #56B4E9"/>
+  <text class="lg" x="429" y="787">Works on any image</text>
+  <rect x="591" y="772" width="30" height="20" rx="10" fill="#3DC9A0" fill-opacity="0.12" stroke="#3DC9A0" stroke-width="1"/>
+  <use href="#i-kernel" x="600" y="776" width="12" height="12" style="stroke: #3DC9A0"/>
+  <text class="lg" x="631" y="787">Needs a kernel the tool can read</text>
+  <rect x="891" y="772" width="30" height="20" rx="10" fill="#B5AD9F" fill-opacity="0.12" stroke="#B5AD9F" stroke-width="1"/>
+  <use href="#i-result" x="900" y="776" width="12" height="12" style="stroke: #B5AD9F"/>
+  <text class="lg" x="931" y="787">Results</text>
+  <text class="s" x="40" y="818">Synthetic, emulator and physical-device results are always kept apart, and never mixed in one table.</text>
+  <text class="s" x="40" y="838">Every result is something to investigate, never proof. Pages the kernel's records do not explain are reported as "not explained".</text>
+  <text class="s" x="40" y="858">No findings never means a phone is clean: the capture is made through the phone's own kernel, which a rootkit could have changed.</text>
+</svg>
