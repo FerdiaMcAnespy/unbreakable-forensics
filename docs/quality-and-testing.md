@@ -16,7 +16,7 @@ Written on 13 December 2026 for version 6.1. Every number below comes from my ow
 
 ### What runs, and when
 
-Before a release, these checks run in my working repository, on my own Windows PC. Two of them must pass before a change can be merged into its `main`. This public repository runs the tests on GitHub's own machines, as set out in the files in `.github/workflows`. The checks in my working repository are:
+Before a release, these checks run in my working repository, on my own Windows PC. Two of them must pass before a change can be merged into its `main`. The checks in my working repository are:
 
 1. "self-hosted Windows / Python tests": the full Python test suite, then the validation suite (`validate`) on synthetic images.
 2. "self-hosted Windows / viewer and setup wizard": the Rust viewer's own tests, Clippy (Rust's strict code checker, with every warning treated as a failure), a release build of the viewer, and a build of the setup wizard. The wizard is built but not installed, so the copy on my PC is left alone.
@@ -28,7 +28,6 @@ The rules for `main` ("Protect main") stop anyone deleting it, force-pushing to 
 In my working repository, running every check takes a long time, so some runs are skipped when it is safe to do so.
 
 - A pull request that changes only text (files under `docs/`, or a Markdown file at the top of the repository) gets only the link check and the privacy check. The script [scripts/ci_text_only.py](../scripts/ci_text_only.py) decides this. A text file that a test reads, such as the command-line guide, always gets the full checks.
-- The checks on GitHub's own machines (Ubuntu with Python 3.10 and 3.13, and Windows with Python 3.13) are skipped while a repository setting says the account's Actions minutes have run out. The checks on my PC still run.
 - Every push to `main` and every manual run always gets the full checks, whatever changed. So nothing reaches `main` without the full checks having run on it.
 
 ### The checks I run by hand

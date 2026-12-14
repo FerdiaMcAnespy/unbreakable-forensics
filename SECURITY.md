@@ -10,7 +10,7 @@ Please say which version you ran (`unbreakableforensics --version`), what you di
 
 ## What happens next
 
-I will reply in the report, fix the problem when I can, and say in the release notes which release has the fix. This is a one-person university project, so I cannot promise a time.
+I will reply in the report, fix the problem when I can, and say in the release notes which release has the fix. This is a university project, so I cannot promise a time.
 
 ## Which versions
 
